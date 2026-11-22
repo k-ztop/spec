@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/policy_set.v1.schema.json",
+  "title": "PolicySet",
+  "description": "Policy set (TTA-3 5.7).",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "PolicySet"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/PolicySetSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "PolicySetSpec": {
+      "title": "PolicySetSpec",
+      "type": "object",
+      "properties": {
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "Policy names.",
+          "minItems": 1
+        },
+        "profile_chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "common -> domain -> organization -> site."
+        },
+        "combining": {
+          "type": "string",
+          "description": "Combining rule; can express XACML combining algorithms (deny-overrides, permit-overrides, first-applicable ...) (D9)."
+        }
+      },
+      "required": [
+        "policies",
+        "combining"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

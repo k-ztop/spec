@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/authn.v1.schema.json",
+  "title": "AuthnEventData",
+  "description": "kr.ztop.authn.v1 - login, MFA and token state (TTA-4 5.5.4). OCSF: Authentication (3002); MFA enroll/change Account Change (3001). [draft] type fields.",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    },
+    "event": {
+      "$ref": "#/$defs/AuthnEventKind"
+    },
+    "amr": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "RFC 8176."
+    },
+    "acr": {
+      "$ref": "../data-model/loa.v1.schema.json"
+    },
+    "issuer": {
+      "type": "string",
+      "description": "IdP issuer."
+    },
+    "username": {
+      "type": "string",
+      "description": "Login name at the IdP. Personal data: masked in the store and SIEM (D80), sent unmasked only to runtime subscribers (DS-3 2.4 alias). [draft]"
+    },
+    "email": {
+      "type": "string",
+      "description": "E-mail of the subject. Personal data, as username. [draft]"
+    },
+    "client_ip": {
+      "type": "string",
+      "description": "Address the login came from. Personal data, as username. [draft]"
+    },
+    "result": {
+      "$ref": "#/$defs/AuthnResult"
+    },
+    "admission": {
+      "$ref": "#/$defs/AuthnAdmission",
+      "description": "event admission only: the tenant admission (TenantAdmission) decision. [draft]"
+    },
+    "reason": {
+      "$ref": "#/$defs/SessionEndReason",
+      "description": "event session_end only. [draft]"
+    },
+    "ended_session": {
+      "type": "string",
+      "description": "event session_end only: IdP session id that ended, or * for every session of the subject (sign-out of all sessions, lockout). [draft]"
+    },
+    "replaced_by": {
+      "type": "string",
+      "description": "event session_end reason elsewhere only: SHA-256 (hex, first 16) of the new session id. [draft]"
+    },
+    "by": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "event session_end reason revoked only: the administrator who ended it. [draft]"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity",
+    "event",
+    "result"
+  ],
+  "$defs": {
+    "AuthnEventKind": {
+      "title": "AuthnEventKind",
+      "type": "string",
+      "enum": [
+        "login",
+        "logout",
+        "mfa_enroll",
+        "mfa_change",
+        "token_revoke",
+        "admission",
+        "session_end"
+      ],
+      "description": "[draft] values; more may be added. admission = tenant admission decision (TenantAdmission), written by the component that decides it. session_end = an IdP session ended for a reason other than the user's own logout (reason), written by keycloak-ext."
+    },
+    "AuthnResult": {
+      "title": "AuthnResult",
+      "type": "string",
+      "enum": [
+        "success",
+        "failure"
+      ]
+    },
+    "AuthnAdmission": {
+      "title": "AuthnAdmission",
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/AdmissionDecision"
+        },
+        "policy": {
+          "type": "string",
+          "description": "TenantAdmission resource name that decided."
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "AdmissionDecision": {
+      "title": "AdmissionDecision",
+      "type": "string",
+      "enum": [
+        "admitted",
+        "denied",
+        "held"
+      ],
+      "description": "held = on_reject hold (waits for an administrator)."
+    },
+    "SessionEndReason": {
+      "title": "SessionEndReason",
+      "type": "string",
+      "enum": [
+        "logout",
+        "idle",
+        "max_session",
+        "elsewhere",
+        "revoked",
+        "locked",
+        "unknown"
+      ],
+      "description": "Why an IdP session ended: logout = the user signed out, idle = no activity (SSO idle), max_session = SSO maximum, elsewhere = the session count limit ended the oldest session at a new sign-in, revoked = an administrator ended it, locked = the account was disabled by lockout, unknown = anything else. Keycloak 26 reports no event for idle and max_session expiry, so these are not written yet. [draft]"
+    }
+  }
+}

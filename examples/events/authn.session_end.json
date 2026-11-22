@@ -1,0 +1,33 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718309",
+  "source": "/ztop/default/keycloak/kc-0",
+  "type": "kr.ztop.authn.v1",
+  "time": "2026-10-19T01:42:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/authn.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000005130",
+  "sessionid": "s-9f2",
+  "subject": "u-1024",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "target": {
+      "type": "session",
+      "id": "s-9f2"
+    },
+    "action": "session_end",
+    "outcome": "success",
+    "severity": "low",
+    "event": "session_end",
+    "result": "success",
+    "reason": "elsewhere",
+    "ended_session": "s-9f2",
+    "replaced_by": "4be1c0e2a9d37f10",
+    "client_ip": "10.1.20.33"
+  }
+}

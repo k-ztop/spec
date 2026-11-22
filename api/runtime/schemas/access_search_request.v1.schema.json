@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/access_search_request.v1.schema.json",
+  "title": "AccessSearchRequest",
+  "description": "AuthZEN 1.0 Search request (section 8). Optional feature in K-ZTOP. The searched entity carries type only; its id is ignored.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "$ref": "#/$defs/SearchEntity"
+    },
+    "resource": {
+      "$ref": "#/$defs/SearchEntity"
+    },
+    "action": {
+      "$ref": "../../../data-model/access_action.v1.schema.json",
+      "description": "Omitted in action search."
+    },
+    "context": {
+      "$ref": "../../../data-model/access_context.v1.schema.json"
+    },
+    "page": {
+      "$ref": "#/$defs/SearchPageRequest"
+    }
+  },
+  "$defs": {
+    "SearchEntity": {
+      "title": "SearchEntity",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "SearchPageRequest": {
+      "title": "SearchPageRequest",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

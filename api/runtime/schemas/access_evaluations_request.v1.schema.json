@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/access_evaluations_request.v1.schema.json",
+  "title": "AccessEvaluationsRequest",
+  "description": "AuthZEN 1.0 Access Evaluations request (section 7.1). Top-level subject, action, resource and context are defaults for each item.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "$ref": "../../../data-model/access_subject.v1.schema.json"
+    },
+    "action": {
+      "$ref": "../../../data-model/access_action.v1.schema.json"
+    },
+    "resource": {
+      "$ref": "../../../data-model/access_resource.v1.schema.json"
+    },
+    "context": {
+      "$ref": "../../../data-model/access_context.v1.schema.json"
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AccessEvaluationItem"
+      }
+    },
+    "options": {
+      "$ref": "#/$defs/EvaluationsOptions"
+    }
+  },
+  "$defs": {
+    "AccessEvaluationItem": {
+      "title": "AccessEvaluationItem",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "$ref": "../../../data-model/access_subject.v1.schema.json"
+        },
+        "action": {
+          "$ref": "../../../data-model/access_action.v1.schema.json"
+        },
+        "resource": {
+          "$ref": "../../../data-model/access_resource.v1.schema.json"
+        },
+        "context": {
+          "$ref": "../../../data-model/access_context.v1.schema.json"
+        }
+      }
+    },
+    "EvaluationsOptions": {
+      "title": "EvaluationsOptions",
+      "type": "object",
+      "properties": {
+        "evaluations_semantic": {
+          "$ref": "#/$defs/EvaluationsSemantic"
+        }
+      }
+    },
+    "EvaluationsSemantic": {
+      "title": "EvaluationsSemantic",
+      "type": "string",
+      "enum": [
+        "execute_all",
+        "deny_on_first_deny",
+        "permit_on_first_permit"
+      ],
+      "description": "Default execute_all."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-18
+# Purpose: Example PolicyModel resource defining levels for an N2SF-based policy model.
+
+apiVersion: kr.ztop/v1
+kind: PolicyModel
+metadata:
+  tenant_id: default
+  name: n2sf-agency
+spec:
+  title: {ko: N2SF형 (기관 조정), en: N2SF type (agency copy)}
+  framework: n2sf
+  model_version: 2
+  base: {name: n2sf, model_version: 1}
+  levels:
+    - {name: C, title: {ko: 기밀, en: Classified}, n2sf_grades: [C]}
+    - {name: S, title: {ko: 민감, en: Sensitive}, n2sf_grades: [S]}
+    - {name: O, title: {ko: 공개, en: Open}, n2sf_grades: [O]}
+  subject_classes:
+    - {name: user, kind: human, title: {ko: 일반 사용자, en: User}}
+    - {name: admin, kind: human, title: {ko: 관리자, en: Administrator}, match: {roles: [tenant-admin, system-admin]}}
+    - {name: external, kind: human, title: {ko: 외부(협력·위탁), en: External staff}, match: {groups: [external]}}
+    - {name: workload, kind: workload, title: {ko: 서비스·워크로드, en: Service and workload}, match: {subject_types: [service, workload]}}
+  default_class: user
+  matrix:
+    user:
+      O: {min_loa: loa1, device: {trust: none}, session: {max: 86400, idle: 1800}}
+      S: {min_loa: loa2, device: {trust: managed}, session: {max: 86400, idle: 1800}, risk: {step_up: 40, deny: 70}, risk_unavailable: deny}
+      C:
+        min_clearance: C
+        min_loa: loa3
+        phishing_resistant: true
+        device: {trust: compliant, max_patch_age_days: 30, antivirus: true, disk_encryption: true}
+        network: {zones: [internal], remote: deny}
+        session: {max: 43200, idle: 900}
+        reauth: {period: 3600, on_actions: [download, export]}
+        risk: {step_up: 40, deny: 70}
+        risk_unavailable: deny
+        max_sessions: 1
+        failsafe: deny
+        obligations: [{type: watermark}]
+    admin:
+      O: {min_loa: loa2, session: {max: 43200, idle: 600}}
+      S: {min_loa: loa2, device: {trust: managed}, session: {max: 43200, idle: 600}}
+      C: {min_loa: loa3, phishing_resistant: true, device: {trust: compliant}, network: {remote: deny}, session: {max: 43200, idle: 600}}
+    external:
+      O: {min_loa: loa2}
+      S: {min_loa: loa2, device: {trust: registered}}
+      C: {deny: true}
+    workload:
+      O: {workload: {identity: [mtls]}}
+      S: {workload: {identity: [mtls, workload_token], token_ttl_max: 900}}
+      C: {workload: {identity: [mtls, workload_token], token_ttl_max: 900, paths: [internal]}}
+  allow:
+    policy_set: ps-main
+    combining: deny-overrides
+  response:
+    detection_rules: [rr-4-device-noncompliant]
+    response_rules: [rr-4-device-noncompliant]
+  decision_ttl_max: 900
+  mapping:
+    - {item: matrix.user.C.device, standard: N2SF, clause: DA-3(2), strength: recommended}
+    - {item: matrix.user.C.session.max, standard: NIST SP 800-63B-4, clause: AAL3 reauthentication 12 h, strength: required}
+    - {item: matrix.user.S.risk, standard: K-ZTOP, clause: initial value 40/70, strength: choice}

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/playbook.v1.schema.json",
+  "title": "Playbook",
+  "description": "Playbook (D128): ordered or parallel actions with target, duration and execution mode. The executor runs them with idempotency, retry, acknowledgement and undo. [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "Playbook"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/PlaybookSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "PlaybookSpec": {
+      "title": "PlaybookSpec",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "standard_id": {
+          "type": "string",
+          "pattern": "^PB-[0-9]+$",
+          "description": "Standard playbook PB-1 ... PB-9."
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlaybookAction"
+          },
+          "minItems": 1
+        },
+        "order": {
+          "$ref": "#/$defs/PlaybookOrder"
+        },
+        "execution": {
+          "$ref": "#/$defs/PlaybookExecution"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "PB-6, PB-8 and PB-9 are off until execution rights and recovery are ready."
+        }
+      },
+      "required": [
+        "actions",
+        "execution"
+      ],
+      "additionalProperties": false
+    },
+    "PlaybookAction": {
+      "title": "PlaybookAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/PlaybookActionType"
+        },
+        "target": {
+          "$ref": "#/$defs/PlaybookTarget"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds until automatic undo; absent = until released."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "A failure of a required action alerts an administrator."
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>",
+          "description": "Action parameters (acr_values, obligation, ttl, channel ...)."
+        }
+      },
+      "required": [
+        "type",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "PlaybookActionType": {
+      "title": "PlaybookActionType",
+      "type": "string",
+      "enum": [
+        "block",
+        "step_up",
+        "shorten_session",
+        "revoke_session",
+        "restrict",
+        "reevaluate",
+        "quarantine_device",
+        "notify",
+        "lock_account",
+        "reset_credential"
+      ],
+      "description": "block (F5 block_subject), step_up (assurance down), shorten_session (ttl, idle, reauth), revoke_session (F5 revoke_session, token revocation), restrict (F5 restrict + obligation), reevaluate (F5 reevaluate: drop cached decisions, keep the session; RR-6a), quarantine_device (F5 quarantine_device, EDR), notify (notification, webhook, SSF), lock_account and reset_credential (IdP). [draft]"
+    },
+    "PlaybookOrder": {
+      "title": "PlaybookOrder",
+      "type": "string",
+      "enum": [
+        "parallel",
+        "sequential"
+      ],
+      "description": "[draft]"
+    },
+    "PlaybookExecution": {
+      "title": "PlaybookExecution",
+      "type": "string",
+      "enum": [
+        "auto",
+        "approval"
+      ],
+      "description": "approval: an approver must accept before the actions run (PB-6, PB-8, PB-9). [draft]"
+    },
+    "PlaybookTarget": {
+      "title": "PlaybookTarget",
+      "type": "string",
+      "enum": [
+        "subject",
+        "device",
+        "ip",
+        "session",
+        "account",
+        "credential",
+        "people"
+      ],
+      "description": "What the action applies to; the run takes the id from the trigger. [draft]"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/n2sf_grade.v1.schema.json",
+  "title": "N2SFGrade",
+  "description": "N2SF resource grade: C (classified), S (sensitive), O (open).",
+  "type": "string",
+  "enum": [
+    "C",
+    "S",
+    "O"
+  ]
+}

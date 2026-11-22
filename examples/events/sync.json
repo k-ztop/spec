@@ -1,0 +1,29 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718307",
+  "source": "/ztop/default/manager/manager-0",
+  "type": "kr.ztop.sync.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/sync.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000005522",
+  "pepid": "pep-web-01",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "service",
+      "id": "pep-web-01"
+    },
+    "target": {
+      "type": "Pep",
+      "id": "pep-web-01"
+    },
+    "action": "bundle_applied",
+    "outcome": "success",
+    "severity": "info",
+    "event": "bundle_applied",
+    "bundle_revision": "default:ps-main@42",
+    "lag_ms": 850
+  }
+}

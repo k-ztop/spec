@@ -1,0 +1,27 @@
+{
+  "iss": "https://default.ztop.example.org/pdp",
+  "sub": "u-1024",
+  "ztop_idp": "https://auth.ztop.example.org/realms/ztop",
+  "sid": "s-9f2",
+  "aud": "https://portal.example.org",
+  "ztop_res": {
+    "type": "web_page",
+    "id": "/demo/secret"
+  },
+  "ztop_act": "read",
+  "acr": "loa3",
+  "amr": [
+    "hwk"
+  ],
+  "decision_id": "0192f3a1-7c2e-7d4b-9a11-3c5e7f905678",
+  "policy_rev": "default:ps-main@42",
+  "rev_gen": 17,
+  "obl": [],
+  "iat": 1792054800,
+  "nbf": 1792054800,
+  "exp": 1792055100,
+  "jti": "0192f3a1-7c2f-7000-8000-000000000042",
+  "cnf": {
+    "x5t#S256": "bwcK0esc3ACC3DB2Y5_lESsXE8o9ltc05O89jdN-dg2"
+  }
+}

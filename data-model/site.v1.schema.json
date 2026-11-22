@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/site.v1.schema.json",
+  "title": "Site",
+  "description": "Site (D127): an application or system unit - resources, the PEPs in front of them, the policy model, the allow policy set and the response scope. A request resolves resource -> site -> model -> cell. [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "Site"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/SiteSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "SiteSpec": {
+      "title": "SiteSpec",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "default": {
+          "type": "boolean",
+          "description": "The tenant default site: resources in no site use it, and its model is the tenant model. One per tenant."
+        },
+        "resources": {
+          "$ref": "#/$defs/SiteResources"
+        },
+        "peps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "Pep names that enforce for this site."
+        },
+        "model_ref": {
+          "$ref": "policy_model.v1.schema.json#/$defs/PolicyModelRef",
+          "description": "Model of the site; absent = the default site's model."
+        },
+        "policy_set": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$",
+          "description": "Allow policies of the site; absent = the model's allow.policy_set."
+        },
+        "combining": {
+          "$ref": "policy_model.v1.schema.json#/$defs/ModelCombining"
+        },
+        "overrides": {
+          "$ref": "policy_model.v1.schema.json#/$defs/PolicyMatrix",
+          "description": "Cells that are stricter than the model's; a relaxing value is refused (meta-policy)."
+        },
+        "response_scope": {
+          "$ref": "#/$defs/SiteResponseScope"
+        }
+      },
+      "required": [
+        "resources"
+      ],
+      "additionalProperties": false
+    },
+    "SiteResources": {
+      "title": "SiteResources",
+      "type": "object",
+      "description": "Resources of the site: listed refs plus those the selector matches. [draft]",
+      "properties": {
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "entity_ref.v1.schema.json"
+          },
+          "description": "Resources by type and id (Resource.spec)."
+        },
+        "selector": {
+          "$ref": "#/$defs/SiteResourceSelector"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SiteResourceSelector": {
+      "title": "SiteResourceSelector",
+      "type": "object",
+      "description": "Every listed key must match. [draft]",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "existingJavaType": "java.util.Map<String, String>"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SiteResponseScope": {
+      "title": "SiteResponseScope",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "response_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "Response rules for the site; absent = the model's."
+        },
+        "site_peps_only": {
+          "type": "boolean",
+          "default": true,
+          "description": "Playbook commands go to the site's PEPs only."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

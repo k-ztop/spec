@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/validate_response.v1.schema.json",
+  "title": "ValidateResponse",
+  "description": "M5 Validate response. Connection tests go through the egress policy and only show success/failure and an error class. [draft]",
+  "type": "object",
+  "properties": {
+    "valid": {
+      "type": "boolean"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ValidationResult"
+      }
+    }
+  },
+  "required": [
+    "valid",
+    "results"
+  ],
+  "$defs": {
+    "ValidationResult": {
+      "title": "ValidationResult",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          }
+        },
+        "connection_test": {
+          "$ref": "#/$defs/ConnectionTestResult"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "valid"
+      ]
+    },
+    "ValidationIssue": {
+      "title": "ValidationIssue",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "JSON Pointer."
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/ValidationSeverity"
+        }
+      },
+      "required": [
+        "path",
+        "message",
+        "severity"
+      ]
+    },
+    "ConnectionTestResult": {
+      "title": "ConnectionTestResult",
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/ConnectionTestOutcome"
+        },
+        "error_class": {
+          "type": "string",
+          "description": "e.g. dns, tls, auth, timeout, blocked_by_egress_policy."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    },
+    "ValidationSeverity": {
+      "title": "ValidationSeverity",
+      "type": "string",
+      "enum": [
+        "error",
+        "warning"
+      ]
+    },
+    "ConnectionTestOutcome": {
+      "title": "ConnectionTestOutcome",
+      "type": "string",
+      "enum": [
+        "success",
+        "failure",
+        "skipped"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "https://github.com/k-ztop/spec/blob/main/problems/version_conflict.md",
+  "title": "Version conflict",
+  "status": 409,
+  "detail": "PolicySet ps-main is at version 7; the request had 6.",
+  "instance": "/mgmt/v1:apply",
+  "request_id": "7f3c2a10-0000-4000-8000-000000000001"
+}

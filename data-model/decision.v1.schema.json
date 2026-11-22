@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/decision.v1.schema.json",
+  "title": "Decision",
+  "description": "Access decision (AuthZEN 1.0 Decision + K-ZTOP context, TTA-2 5.3.3). A conditional result (step-up etc.) is decision=false plus obligations; context.result gives the four-state outcome (D127). evaluated_at and latency_us are recorded in the decision event, not here.",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "boolean",
+      "description": "true = permit."
+    },
+    "context": {
+      "$ref": "#/$defs/DecisionContext"
+    }
+  },
+  "required": [
+    "decision"
+  ],
+  "$defs": {
+    "DecisionContext": {
+      "title": "DecisionContext",
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "description": "Decision ID (UUIDv7). Links audit events.",
+          "format": "uuid"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "description": "Reason codes from data-model/catalog/reason_codes.yaml."
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "obligation.v1.schema.json"
+          }
+        },
+        "policy_revision": {
+          "type": "string",
+          "description": "Bundle revision used, <tenant>:<policyset>@<n>.",
+          "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+        },
+        "ttl": {
+          "type": "integer",
+          "description": "Seconds the PEP may cache this decision. Permit: min(policy ttl, session time left, time to reauthentication, attribute freshness left, exception expiry, cell and model upper bounds) (D127, M-7), so repeated re-evaluation never extends access. Deny, pending and error: 0. [draft]",
+          "minimum": 0
+        },
+        "decision_token": {
+          "type": "string",
+          "description": "Decision token (JWT, D21). Present on permit."
+        },
+        "result": {
+          "$ref": "#/$defs/DecisionResult"
+        },
+        "context_snapshot_id": {
+          "type": "string",
+          "description": "PCH snapshot the decision read (RFC 0001 3.14); only when the PDP reads the policy context query. [draft]"
+        },
+        "context_revisions": {
+          "type": "array",
+          "description": "Context revision of each entity the decision read. A PEP does not cache a decision older than an invalidation revision it already saw (PCH-T22). [draft]",
+          "items": {
+            "$ref": "#/$defs/ContextRevision"
+          }
+        }
+      },
+      "required": [
+        "decision_id",
+        "reason_codes",
+        "policy_revision"
+      ]
+    },
+    "DecisionResult": {
+      "title": "DecisionResult",
+      "type": "string",
+      "enum": [
+        "permit",
+        "permit_conditional",
+        "pending",
+        "deny",
+        "error"
+      ],
+      "description": "K-ZTOP four-state convention on top of the AuthZEN boolean (D127, M-3): permit (decision true), permit_conditional (decision true with obligations the PEP can enforce), pending (decision false; step-up or approval first - a step_up obligation or APPROVAL_REQUIRED says which, then ask again), deny (decision false), error (decision false; evaluation error, EVAL_* reason codes). A PEP that does not read it stays correct with the boolean. [draft]"
+    },
+    "ContextRevision": {
+      "title": "ContextRevision",
+      "type": "object",
+      "description": "Entity and its context revision. [draft]",
+      "properties": {
+        "entity_type": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "entity_type",
+        "entity_id",
+        "revision"
+      ]
+    }
+  }
+}

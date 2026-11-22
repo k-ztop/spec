@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/response_rule.v1.schema.json",
+  "title": "ResponseRule",
+  "description": "Response rule (D128): incident, risk level or signal -> playbooks (run together). Only actions on the same state item of the same target take precedence over each other. [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "ResponseRule"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/ResponseRuleSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "ResponseRuleSpec": {
+      "title": "ResponseRuleSpec",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "standard_id": {
+          "type": "string",
+          "pattern": "^RR-[0-9]+[a-z]?$"
+        },
+        "when": {
+          "$ref": "#/$defs/ResponseTrigger"
+        },
+        "scope": {
+          "$ref": "#/$defs/ResponseScope"
+        },
+        "playbooks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "Playbooks run together (D128: concurrent).",
+          "minItems": 1
+        },
+        "cooldown": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Same target and playbook do not run again within this many seconds (idempotency key = rule + target + window)."
+        },
+        "mode": {
+          "$ref": "detection_rule.v1.schema.json#/$defs/RuleMode"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "when",
+        "playbooks"
+      ],
+      "additionalProperties": false
+    },
+    "ResponseTrigger": {
+      "title": "ResponseTrigger",
+      "type": "object",
+      "description": "Any listed trigger fires the rule. [draft]",
+      "properties": {
+        "incidents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Incident names from detection rules."
+        },
+        "risk_level": {
+          "$ref": "#/$defs/RiskLevelAtLeast"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "CAEP/RISC event types (data-model/catalog/caep_events.yaml), e.g. device-compliance-change."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResponseScope": {
+      "title": "ResponseScope",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model level names; absent = all."
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "Site names; absent = all."
+        },
+        "subject_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RiskLevelAtLeast": {
+      "title": "RiskLevelAtLeast",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Risk level at or above. [draft]"
+    }
+  }
+}

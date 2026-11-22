@@ -1,0 +1,33 @@
+{
+  "specversion": "1.0",
+  "id": "019a0a50-5c00-7a10-8000-0000000000e1",
+  "source": "/ztop/default/pip/pip-0",
+  "type": "kr.ztop.context.v1",
+  "time": "2026-10-20T05:00:00.123Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/context.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000000412",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "workload",
+      "id": "ztop-pip"
+    },
+    "action": "context_changed",
+    "outcome": "success",
+    "severity": "info",
+    "entity": {
+      "type": "user",
+      "id": "u-1024",
+      "authority": "https://auth.ztop.example.org/realms/ztop"
+    },
+    "changed_attributes": [
+      "risk.score"
+    ],
+    "context_revision": 12,
+    "cause": "observation",
+    "origin_event_id": "siem-virtual-000041",
+    "causation_id": "019a0a50-5c00-7a10-8000-000000000041"
+  }
+}

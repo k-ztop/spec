@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "decision": false,
+      "context": {
+        "decision_id": "0192f3e0-0000-7000-8000-000000000001",
+        "reason_codes": [
+          "STEP_UP_REQUIRED"
+        ],
+        "obligations": [
+          {
+            "type": "step_up",
+            "params": {
+              "acr_values": "loa3",
+              "max_age": 300
+            }
+          }
+        ],
+        "policy_revision": "default:ps-main@43",
+        "ttl": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/sync.v1.schema.json",
+  "title": "SyncEventData",
+  "description": "kr.ztop.sync.v1 - PEP enrollment, state, bundle sync and disconnection (TTA-4 5.5.7). OCSF: Device Config State Change (5019). [draft] type fields.",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    },
+    "event": {
+      "$ref": "#/$defs/SyncEventKind"
+    },
+    "bundle_revision": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+    },
+    "lag_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disconnected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reconnected_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity",
+    "event"
+  ],
+  "$defs": {
+    "SyncEventKind": {
+      "title": "SyncEventKind",
+      "type": "string",
+      "enum": [
+        "enrolled",
+        "bundle_applied",
+        "out_of_sync",
+        "disconnected",
+        "reconnected"
+      ]
+    }
+  }
+}

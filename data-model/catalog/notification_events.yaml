@@ -1,0 +1,137 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of notification events with recipients, default channels and mandatory flags.
+
+# Notification events (UI 01 section 7.2, UQ-3, G-8). defaults = screen/email/os.
+# mandatory: cannot be turned off in NotificationPreference.
+catalog: notification_events
+entries:
+  - code: approval_requested
+    status: draft
+    source: UI 01 7.2
+    recipients: "approver"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: false
+    description: {ko: "결재 요청 도착 (내 차례)", en: "Approval request waiting for you"}
+  - code: approval_result
+    status: draft
+    source: UI 01 7.2
+    recipients: "requester"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: false
+    description: {ko: "결재 결과 (승인·반려·시한 초과)", en: "Approval result"}
+  - code: approval_delegated
+    status: draft
+    source: UI 01 7.2
+    recipients: "delegate"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "대리 결재 지정됨", en: "Approval delegated to you"}
+  - code: trust_exception_expiring
+    status: draft
+    source: UI 01 7.2
+    recipients: "requester"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "신뢰도 예외 만료 임박·만료", en: "Trust exception expiring or expired"}
+  - code: policy_published
+    status: draft
+    source: UI 01 7.2
+    recipients: "approver, author"
+    defaults: {screen: true, email: false, os: false}
+    mandatory: false
+    description: {ko: "정책 배포 완료·실패", en: "Policy published or failed"}
+  - code: pep_disconnected
+    status: draft
+    source: UI 01 7.2
+    recipients: "operator"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: false
+    description: {ko: "PEP 단절·동기화 어긋남", en: "PEP disconnected or out of sync"}
+  - code: risk_surge
+    status: draft
+    source: UI 01 7.2
+    recipients: "operator, security"
+    defaults: {screen: true, email: false, os: false}
+    mandatory: false
+    description: {ko: "위험 상위·거부 급증", en: "Risk or deny surge"}
+  - code: platform_alert
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: false
+    description: {ko: "컨테이너 이상·디스크·녹화 용량·백업 실패·인증서 만료·SIEM 전송 실패", en: "Platform alert"}
+  - code: new_release
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "새 버전 있음", en: "New release available"}
+  - code: break_glass_used
+    status: draft
+    source: UI 01 7.2
+    recipients: "all platform admins"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: true
+    description: {ko: "비상 계정 사용", en: "Break-glass account used"}
+  - code: admin_locked
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: true
+    description: {ko: "관리자 계정 잠김", en: "Administrator account locked"}
+  - code: emergency_path_used
+    status: draft
+    source: UI 01 7.2
+    recipients: "all platform admins"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: true
+    description: {ko: "비상 관리 경로 사용", en: "Emergency management path used"}
+  - code: admin_ip_blocked
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin, tenant ZT admin"
+    defaults: {screen: true, email: false, os: false}
+    mandatory: false
+    description: {ko: "관리 단말 IP 차단", en: "Management terminal IP blocked"}
+  - code: audit_storage
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin"
+    defaults: {screen: true, email: true, os: true}
+    mandatory: false
+    description: {ko: "감사 저장 용량 경고·위험·포화", en: "Audit storage warning, critical or full"}
+  - code: pep_ip_changed
+    status: draft
+    source: UI 01 7.2
+    recipients: "operator"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "PEP가 등록 IP와 다른 곳에서 접속", en: "PEP connected from another address"}
+  - code: security_update
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "OS 보안 업데이트 대기·보안 공지", en: "Security update pending"}
+  - code: account_review_due
+    status: draft
+    source: UI 01 7.2
+    recipients: "platform admin, ZT admin"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "계정·권한 점검 시기", en: "Account and privilege review due"}
+  - code: rule_disabled
+    status: draft
+    source: D171 (2026-10-22)
+    recipients: "security officer, tenant ZT admin"
+    defaults: {screen: true, email: true, os: false}
+    mandatory: false
+    description: {ko: "탐지 규칙·대응 규칙·플레이북 꺼짐·삭제 (결재 없이 바뀌는 보안 규칙)", en: "Detection rule, response rule or playbook turned off or deleted"}

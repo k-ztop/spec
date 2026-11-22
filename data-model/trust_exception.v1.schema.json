@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/trust_exception.v1.schema.json",
+  "title": "TrustException",
+  "description": "Trust exception request (D17, TTA-3 5.10). State is shown in status.phase: InReview -> Approved/Rejected -> Published -> Retired.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "TrustException"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/TrustExceptionSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "TrustExceptionSpec": {
+      "title": "TrustExceptionSpec",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "$ref": "entity_ref.v1.schema.json",
+          "description": "id is the principal ID."
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "entity_ref.v1.schema.json"
+          },
+          "minItems": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "conditions": {
+          "$ref": "#/$defs/TrustExceptionConditions"
+        },
+        "requested_by": {
+          "type": "string",
+          "description": "Principal ID.",
+          "readOnly": true
+        },
+        "approval_request_id": {
+          "type": "string",
+          "format": "uuid",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "subject",
+        "resources",
+        "reason",
+        "valid_from",
+        "valid_until",
+        "conditions"
+      ],
+      "additionalProperties": false
+    },
+    "TrustExceptionConditions": {
+      "title": "TrustExceptionConditions",
+      "type": "object",
+      "description": "Decision steps waived by the exception. [draft]",
+      "properties": {
+        "skip_steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TrustAlgorithmStep"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "skip_steps"
+      ]
+    },
+    "TrustAlgorithmStep": {
+      "title": "TrustAlgorithmStep",
+      "type": "string",
+      "enum": [
+        "risk_threshold",
+        "device_posture"
+      ],
+      "description": "[draft] values (RP-11)."
+    }
+  }
+}

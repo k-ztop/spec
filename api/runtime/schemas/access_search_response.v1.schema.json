@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/access_search_response.v1.schema.json",
+  "title": "AccessSearchResponse",
+  "description": "AuthZEN 1.0 Search response (section 8.3).",
+  "type": "object",
+  "properties": {
+    "page": {
+      "$ref": "#/$defs/SearchPageResponse"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": true,
+      "existingJavaType": "java.util.Map<String, Object>"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "existingJavaType": "java.util.Map<String, Object>",
+        "description": "Subject, resource or action entity."
+      }
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "$defs": {
+    "SearchPageResponse": {
+      "title": "SearchPageResponse",
+      "type": "object",
+      "properties": {
+        "next_token": {
+          "type": "string",
+          "description": "Empty string on the last page."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "next_token"
+      ]
+    }
+  }
+}

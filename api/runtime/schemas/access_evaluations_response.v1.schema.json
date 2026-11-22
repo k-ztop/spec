@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/access_evaluations_response.v1.schema.json",
+  "title": "AccessEvaluationsResponse",
+  "description": "AuthZEN 1.0 Access Evaluations response (section 7.2): decisions in request order.",
+  "type": "object",
+  "properties": {
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/decision.v1.schema.json"
+      }
+    }
+  },
+  "required": [
+    "evaluations"
+  ]
+}

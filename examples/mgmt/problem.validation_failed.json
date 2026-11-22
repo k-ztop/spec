@@ -1,0 +1,14 @@
+{
+  "type": "https://github.com/k-ztop/spec/blob/main/problems/validation_failed.md",
+  "title": "Validation failed",
+  "status": 422,
+  "detail": "Server-only field cannot be written.",
+  "request_id": "7f3c2a10-0000-4000-8000-000000000001",
+  "errors": [
+    {
+      "path": "/resources/0/spec/state",
+      "code": "server_only_field",
+      "message": "state is written by the server"
+    }
+  ]
+}

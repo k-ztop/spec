@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Example Policy resource using the Rego engine with a Git source.
+
+apiVersion: kr.ztop/v1
+kind: Policy
+metadata:
+  tenant_id: default
+  name: web-portal-grade
+  labels:
+    profile: n2sf
+spec:
+  engine: opa
+  language: rego
+  source:
+    git:
+      repo: https://git.example.org/policies.git
+      ref: main
+      path: n2sf/web_portal.rego
+  profile: n2sf

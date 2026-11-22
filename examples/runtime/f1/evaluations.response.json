@@ -1,0 +1,37 @@
+{
+  "evaluations": [
+    {
+      "decision": true,
+      "context": {
+        "decision_id": "0192f3a1-7c30-7000-8000-000000000001",
+        "reason_codes": [
+          "ALLOW_POLICY"
+        ],
+        "policy_revision": "default:ps-main@42",
+        "ttl": 300
+      }
+    },
+    {
+      "decision": true,
+      "context": {
+        "decision_id": "0192f3a1-7c30-7000-8000-000000000002",
+        "reason_codes": [
+          "ALLOW_POLICY"
+        ],
+        "policy_revision": "default:ps-main@42",
+        "ttl": 300
+      }
+    },
+    {
+      "decision": false,
+      "context": {
+        "decision_id": "0192f3a1-7c30-7000-8000-000000000003",
+        "reason_codes": [
+          "DENY_GRADE"
+        ],
+        "policy_revision": "default:ps-main@42",
+        "ttl": 0
+      }
+    }
+  ]
+}

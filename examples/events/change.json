@@ -1,0 +1,35 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718303",
+  "source": "/ztop/default/manager/manager-0",
+  "type": "kr.ztop.change.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/change.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000005521",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "0192f000-0000-7000-8000-00000000a001"
+    },
+    "target": {
+      "type": "TrustException",
+      "id": "te-u1024-av-down"
+    },
+    "action": "approve",
+    "outcome": "success",
+    "severity": "medium",
+    "operation": "approve",
+    "kind": "TrustException",
+    "name": "te-u1024-av-down",
+    "version_before": 1,
+    "version_after": 2,
+    "approved_by": [
+      "0192f000-0000-7000-8000-00000000a002",
+      "0192f000-0000-7000-8000-00000000a001"
+    ],
+    "approval_request": "0192f3b0-0000-7000-8000-000000000010"
+  }
+}

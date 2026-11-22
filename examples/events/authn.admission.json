@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718307",
+  "source": "/ztop/default/keycloak/kc-0",
+  "type": "kr.ztop.authn.v1",
+  "time": "2026-10-16T09:00:00.021Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/authn.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000005111",
+  "sessionid": "s-9f2",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "action": "admission",
+    "outcome": "deny",
+    "severity": "medium",
+    "event": "admission",
+    "acr": "loa3",
+    "result": "failure",
+    "reason_codes": [
+      "DENY_LOA"
+    ],
+    "admission": {
+      "decision": "denied",
+      "policy": "default"
+    }
+  }
+}

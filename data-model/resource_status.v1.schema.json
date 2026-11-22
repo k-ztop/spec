@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/resource_status.v1.schema.json",
+  "title": "ResourceStatus",
+  "description": "Envelope status. Written by the server only (readOnly). Kinds may add their own status fields. [draft] fields other than phase.",
+  "type": "object",
+  "properties": {
+    "phase": {
+      "$ref": "resource_phase.v1.schema.json"
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable note about the current phase."
+    },
+    "observed_version": {
+      "type": "integer",
+      "description": "metadata.version this status refers to.",
+      "minimum": 0
+    },
+    "approval_request": {
+      "type": "string",
+      "description": "ApprovalRequest created for this change, if any (TTA-2 5.8.3).",
+      "format": "uuid"
+    }
+  },
+  "readOnly": true
+}

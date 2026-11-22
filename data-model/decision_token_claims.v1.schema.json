@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/decision_token_claims.v1.schema.json",
+  "title": "DecisionTokenClaims",
+  "description": "Claims of the decision token (D21, TTA-2 5.3.4). Receivers must apply the full verification profile (TTA-2 5.3.5); a valid signature alone is not enough. [draft] claim set.",
+  "type": "object",
+  "properties": {
+    "iss": {
+      "type": "string",
+      "description": "Tenant PDP: https://<tenant>.<server>/pdp (D34).",
+      "format": "uri"
+    },
+    "sub": {
+      "type": "string",
+      "description": "Subject ID (F1 subject.id)."
+    },
+    "ztop_idp": {
+      "type": "string",
+      "description": "Subject issuer (F1 subject.properties.issuer). (ztop_idp, sub) identifies the subject. [draft]",
+      "format": "uri"
+    },
+    "sid": {
+      "type": "string",
+      "description": "Session ID."
+    },
+    "aud": {
+      "type": "string",
+      "description": "Protected resource (resource server) identifier. [draft] fixed to the resource."
+    },
+    "ztop_res": {
+      "$ref": "entity_ref.v1.schema.json",
+      "description": "Resource {type, id}."
+    },
+    "ztop_act": {
+      "type": "string",
+      "description": "Action name."
+    },
+    "acr": {
+      "type": "string"
+    },
+    "amr": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auth_time": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "NumericDate of the subject's last authentication (F1 subject.properties.auth_time), when known. Receivers that asked for max_age (step-up) check it. [draft]"
+    },
+    "decision_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "policy_rev": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+    },
+    "rev_gen": {
+      "type": "integer",
+      "description": "Revocation list generation at issue time. [draft]",
+      "minimum": 0
+    },
+    "obl": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Obligation types attached to this decision. [draft] summary form."
+    },
+    "ztop_obl": {
+      "type": "array",
+      "items": {
+        "$ref": "obligation.v1.schema.json"
+      },
+      "description": "The obligations of this decision with their params (e.g. mask fields, watermark text), signed with the decision so a PEP or application can carry them out without trusting an unsigned header (KR-24). Absent when the decision has none. [draft]"
+    },
+    "iat": {
+      "type": "integer",
+      "description": "NumericDate.",
+      "minimum": 0
+    },
+    "nbf": {
+      "type": "integer",
+      "description": "NumericDate.",
+      "minimum": 0
+    },
+    "exp": {
+      "type": "integer",
+      "description": "NumericDate. exp - iat = decision ttl.",
+      "minimum": 0
+    },
+    "jti": {
+      "type": "string",
+      "description": "UUIDv7.",
+      "format": "uuid"
+    },
+    "cnf": {
+      "$ref": "#/$defs/ConfirmationClaim"
+    }
+  },
+  "required": [
+    "iss",
+    "sub",
+    "ztop_idp",
+    "aud",
+    "ztop_res",
+    "ztop_act",
+    "acr",
+    "amr",
+    "decision_id",
+    "policy_rev",
+    "rev_gen",
+    "iat",
+    "nbf",
+    "exp",
+    "jti",
+    "cnf"
+  ],
+  "$defs": {
+    "ConfirmationClaim": {
+      "title": "ConfirmationClaim",
+      "type": "object",
+      "description": "RFC 7800 confirmation (certificate binding). [draft] required.",
+      "properties": {
+        "x5t#S256": {
+          "type": "string",
+          "description": "SHA-256 thumbprint of the presenter's mTLS certificate (RFC 8705, RFC 7800).",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      },
+      "required": [
+        "x5t#S256"
+      ]
+    }
+  }
+}

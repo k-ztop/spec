@@ -1,0 +1,21 @@
+{
+  "decision": true,
+  "context": {
+    "decision_id": "019a0a50-7000-7a10-8000-000000000001",
+    "reason_codes": [
+      "ALLOW_POLICY"
+    ],
+    "obligations": [],
+    "policy_revision": "default:ps-default@14",
+    "ttl": 60,
+    "result": "permit",
+    "context_snapshot_id": "019a0a50-5c10-7a10-8000-000000000001",
+    "context_revisions": [
+      {
+        "entity_type": "user",
+        "entity_id": "u-1024",
+        "revision": 12
+      }
+    ]
+  }
+}

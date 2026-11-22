@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/token_revocation_response.v1.schema.json",
+  "title": "TokenRevocationResponse",
+  "description": "Result of a revocation: how many tokens were revoked and the revocation generation that now covers them. [draft]",
+  "type": "object",
+  "properties": {
+    "revoked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rev_gen": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "revoked",
+    "rev_gen"
+  ],
+  "additionalProperties": false
+}

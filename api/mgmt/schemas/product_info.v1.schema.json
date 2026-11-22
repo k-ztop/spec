@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/product_info.v1.schema.json",
+  "title": "ProductInfo",
+  "description": "Product information for administrators (M-ADM-03, CM-04, S-16): versions help an attacker, so only administrators get it. [draft]",
+  "type": "object",
+  "required": [
+    "product",
+    "version",
+    "components"
+  ],
+  "properties": {
+    "product": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string",
+      "description": "Build time (RFC 3339) of the management server."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProductComponent"
+      }
+    }
+  },
+  "$defs": {
+    "ProductComponent": {
+      "title": "ProductComponent",
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "description": "sha256:<hex> of the running artefact, when known."
+        }
+      }
+    }
+  }
+}

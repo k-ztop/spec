@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/observation.v1.schema.json",
+  "title": "Observation",
+  "description": "One source's observation of one attribute of one entity (RFC 0001 3.4, D140). The same body goes to the PCH (POST /context/v1/observations) or, where a tenant opens it, to the PDP direct input (D134); both run the same checks and write the same store. Unknown core members are rejected; extensions only under registered reverse-DNS keys. Values the server sets (received_at, effective_expires_at, context_revision, digest) cannot be sent. value is checked again against the catalog value schema; strings are never turned into numbers. [draft]",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Contract version. 1.0 in this profile.",
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "description": "Producer ID of this observation, the same on every resend (idempotency key with source_id).",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "tenant_id": {
+      "type": "string",
+      "description": "Must equal the tenant of the authenticated sender (tenant_mismatch otherwise).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "source_id": {
+      "type": "string",
+      "description": "Registered Source name the authenticated sender may use. Names starting with pch- are reserved for the PCH itself.",
+      "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+    },
+    "entity": {
+      "$ref": "context_entity_ref.v1.schema.json"
+    },
+    "attribute": {
+      "type": "string",
+      "description": "Attribute name from the catalog (risk.score, device.posture ...). Not in the catalog: unknown_attribute.",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "value": {
+      "description": "Value; its schema comes from the catalog entry (value_schema_ref, value_type). null only where the catalog allows it."
+    },
+    "observed_at": {
+      "type": "string",
+      "description": "When the source observed it (UTC). More than 60 seconds in the future: rejected.",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "Required for dynamic attributes; after observed_at. The server keeps min(expires_at, observed_at + catalog max_ttl_seconds, observed_at + Source max ttl).",
+      "format": "date-time"
+    },
+    "quality": {
+      "$ref": "#/$defs/ObservationQuality"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ObservationProvenance"
+    },
+    "source_epoch": {
+      "type": "integer",
+      "description": "Generation of the source's sequence numbers; changes only through the registered restart procedure. Sent together with sequence.",
+      "minimum": 0
+    },
+    "sequence": {
+      "type": "integer",
+      "description": "Increases within (source, source_epoch, entity, attribute). An older or reversed number is stored as superseded and never overwrites the newer value.",
+      "minimum": 0
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Registered extensions by reverse-DNS key, 32 KiB in total. A key the policy bundle requires but the server does not know: unsupported_extension.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9_-]+)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      },
+      "existingJavaType": "java.util.Map<String, Object>"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "tenant_id",
+    "source_id",
+    "entity",
+    "attribute",
+    "value",
+    "observed_at",
+    "quality",
+    "provenance"
+  ],
+  "dependentRequired": {
+    "source_epoch": [
+      "sequence"
+    ],
+    "sequence": [
+      "source_epoch"
+    ]
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ObservationQuality": {
+      "title": "ObservationQuality",
+      "type": "object",
+      "description": "How good the evidence is. confidence is evidence quality, not a probability of allowing; it never lowers a risk score.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/QualityStatus"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "status",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "QualityStatus": {
+      "title": "QualityStatus",
+      "type": "string",
+      "description": "complete: all inputs present; partial: some inputs missing; unknown: cannot be judged (confidence 0).",
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "ObservationProvenance": {
+      "title": "ObservationProvenance",
+      "type": "object",
+      "description": "Where the value comes from. Calculated attributes (the catalog marks them) also need model_version and evidence_refs.",
+      "properties": {
+        "producer": {
+          "type": "string",
+          "description": "Producing system or component.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "schema_ref": {
+          "type": "string",
+          "description": "Value schema used, kr.ztop.attribute.<name>.<version> (D136).",
+          "pattern": "^kr\\.ztop\\.attribute\\.[a-z][a-z0-9_]*\\.[0-9]+$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "evidence_refs": {
+          "type": "array",
+          "description": "Producer references of the evidence (incident IDs ...); never raw log text.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "producer",
+        "schema_ref",
+        "mapping_version"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

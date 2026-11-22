@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/token_revocation_request.v1.schema.json",
+  "title": "TokenRevocationRequest",
+  "description": "Revoke the decision tokens the PDP issued (RT-02, D21): every unexpired token of a session, of a subject, or the listed jti. The PDP records them in token_revocations (new rev_gen) and PEPs get them as RevocationUpdate over F5. [draft] At least one of session_id, subject or jtis.",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Revoke the tokens of this session (sid)."
+    },
+    "subject": {
+      "$ref": "../../../data-model/entity_ref.v1.schema.json",
+      "description": "Revoke the tokens of this subject (sub)."
+    },
+    "jtis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "maxItems": 1000
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why, for the audit record (e.g. the ResponseAction name)."
+    }
+  },
+  "minProperties": 1,
+  "additionalProperties": false
+}

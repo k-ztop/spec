@@ -1,0 +1,26 @@
+{
+  "valid": false,
+  "results": [
+    {
+      "kind": "Pep",
+      "name": "pep-web-02",
+      "valid": false,
+      "issues": [
+        {
+          "path": "/spec/failsafe",
+          "code": "failsafe_allow_on_cs_grade",
+          "severity": "error",
+          "message": "failsafe allow is not permitted for a PEP protecting C or S resources"
+        }
+      ]
+    },
+    {
+      "kind": "Source",
+      "name": "edr-ssf",
+      "valid": true,
+      "connection_test": {
+        "result": "success"
+      }
+    }
+  ]
+}

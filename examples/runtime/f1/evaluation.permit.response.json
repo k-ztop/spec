@@ -1,0 +1,13 @@
+{
+  "decision": true,
+  "context": {
+    "decision_id": "0192f3a1-7c2e-7d4b-9a11-3c5e7f905678",
+    "reason_codes": [
+      "ALLOW_POLICY"
+    ],
+    "policy_revision": "default:ps-main@42",
+    "ttl": 300,
+    "decision_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImRlZmF1bHQtcGRwLTAxIn0.e30.c2lnbmF0dXJlLXNhbXBsZQ",
+    "result": "permit"
+  }
+}

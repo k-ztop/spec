@@ -1,0 +1,34 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718302",
+  "source": "/ztop/default/pep-agent/agent-01",
+  "type": "kr.ztop.enforcement.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/enforcement.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000000991",
+  "requestid": "7f3c2a10-0000-4000-8000-000000000001",
+  "decisionid": "0192f3a1-7c2e-7d4b-9a11-3c5e7f901234",
+  "pepid": "pep-web-01",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "target": {
+      "type": "web_page",
+      "id": "/demo/secret"
+    },
+    "action": "read",
+    "outcome": "deny",
+    "severity": "low",
+    "pep_type": "gateway",
+    "obligations_applied": [
+      "step_up"
+    ],
+    "result": "enforced",
+    "mode": "online"
+  }
+}

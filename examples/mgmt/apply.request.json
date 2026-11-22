@@ -1,0 +1,35 @@
+{
+  "resources": [
+    {
+      "apiVersion": "kr.ztop/v1",
+      "kind": "PolicySet",
+      "metadata": {
+        "tenant_id": "default",
+        "name": "ps-main",
+        "version": 6
+      },
+      "spec": {
+        "policies": [
+          "web-portal-grade"
+        ],
+        "combining": "deny-overrides"
+      }
+    },
+    {
+      "apiVersion": "kr.ztop/v1",
+      "kind": "ChangeRequest",
+      "metadata": {
+        "tenant_id": "default",
+        "name": "cr-ps-main-7"
+      },
+      "spec": {
+        "target": {
+          "kind": "PolicySet",
+          "name": "ps-main",
+          "version": 7
+        },
+        "comment": "Require loa3 for C-grade pages"
+      }
+    }
+  ]
+}

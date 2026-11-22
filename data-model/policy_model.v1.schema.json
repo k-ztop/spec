@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/policy_model.v1.schema.json",
+  "title": "PolicyModel",
+  "description": "Policy model (D127, D129): policy matrix (minimum access conditions) + allow policies (work permissions) + response rules, with an edition. The platform default models n2sf, nist and kzta are read-only; tenants copy, adjust, import and export models. A tenant or site may only make a model stricter (meta-policy); relaxing goes through an exception. [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "PolicyModel"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/PolicyModelSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "PolicyModelSpec": {
+      "title": "PolicyModelSpec",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "framework": {
+          "$ref": "#/$defs/ModelFramework"
+        },
+        "model_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Edition of the model. A published edition never changes; a change makes edition n+1 (D129)."
+        },
+        "base": {
+          "$ref": "#/$defs/PolicyModelRef",
+          "description": "Model this one was copied from (platform default or tenant model)."
+        },
+        "read_only": {
+          "type": "boolean",
+          "readOnly": true,
+          "description": "True for the platform default models (n2sf, nist, kzta); copy them to change values."
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ModelLevel"
+          },
+          "minItems": 1,
+          "description": "Level axis from the highest to the lowest. A higher level must contain every requirement of the lower ones (meta-policy check)."
+        },
+        "subject_classes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubjectClass"
+          },
+          "minItems": 1,
+          "description": "Subject class axis. A subject belongs to every class it matches."
+        },
+        "default_class": {
+          "type": "string",
+          "description": "Class of a subject that matches no class (default: the first human class)."
+        },
+        "matrix": {
+          "$ref": "#/$defs/PolicyMatrix"
+        },
+        "allow": {
+          "$ref": "#/$defs/AllowPolicyRef"
+        },
+        "response": {
+          "$ref": "#/$defs/ResponseRuleRefs"
+        },
+        "decision_ttl_max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Upper bound of every decision ttl (seconds)."
+        },
+        "mapping": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StandardMapping"
+          },
+          "description": "Standard mapping table: which value answers which clause of which standard."
+        }
+      },
+      "required": [
+        "framework",
+        "model_version",
+        "levels",
+        "subject_classes",
+        "matrix",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "ModelFramework": {
+      "title": "ModelFramework",
+      "type": "string",
+      "enum": [
+        "n2sf",
+        "nist",
+        "kzta",
+        "custom"
+      ],
+      "description": "Template family (D129): n2sf N2SF type, nist NIST type, kzta K-ZTA type, custom imported or other (finance, defense ...). [draft]"
+    },
+    "PolicyModelRef": {
+      "title": "PolicyModelRef",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$",
+          "description": "PolicyModel metadata.name."
+        },
+        "model_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Edition; absent = the newest published edition."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "ModelLevel": {
+      "title": "ModelLevel",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$",
+          "description": "Level name used in the matrix, e.g. C, S, O or high, moderate, low."
+        },
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "n2sf_grades": {
+          "type": "array",
+          "items": {
+            "$ref": "n2sf_grade.v1.schema.json"
+          },
+          "description": "Resources that only carry n2sf_grade take this level when their grade is listed."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "SubjectClass": {
+      "title": "SubjectClass",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "description": "e.g. user, admin, external, workload."
+        },
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "kind": {
+          "$ref": "#/$defs/SubjectClassKind"
+        },
+        "match": {
+          "$ref": "#/$defs/SubjectMatch"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "SubjectMatch": {
+      "title": "SubjectMatch",
+      "type": "object",
+      "description": "A subject is in the class when every listed key matches (a key left out matches all). [draft]",
+      "properties": {
+        "subject_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "AuthZEN subject.type values (user, service, workload ...)."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Any of these groups."
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Any of these roles."
+        },
+        "orgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Any of these organizations (subject.properties.org)."
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "existingJavaType": "java.util.Map<String, String>",
+          "description": "Catalog attribute name -> value, all must match."
+        }
+      },
+      "additionalProperties": false
+    },
+    "PolicyMatrix": {
+      "title": "PolicyMatrix",
+      "type": "object",
+      "description": "Subject class name -> level name -> cell. [draft]",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/MatrixRow"
+      },
+      "existingJavaType": "java.util.Map<String, Object>"
+    },
+    "MatrixRow": {
+      "title": "MatrixRow",
+      "type": "object",
+      "description": "Level name -> cell. [draft]",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/MatrixCell"
+      },
+      "existingJavaType": "java.util.Map<String, Object>"
+    },
+    "MatrixCell": {
+      "title": "MatrixCell",
+      "type": "object",
+      "description": "Minimum access conditions of one cell (subject class x level). A key left out sets no condition. When a subject is in several classes the cells are merged per key to the strictest value (min_* highest, conditions ANDed, times lowest). [draft]",
+      "properties": {
+        "deny": {
+          "type": "boolean",
+          "description": "No access for this subject class at this level (e.g. external staff on C). Deny reason DENY_CELL."
+        },
+        "min_clearance": {
+          "type": "string",
+          "description": "Lowest subject clearance, a level name of this model (formula step 1, no compensation: deny DENY_GRADE)."
+        },
+        "min_loa": {
+          "$ref": "loa.v1.schema.json",
+          "description": "Lowest assurance level; below it the result is step-up (step 4). Not the same as an 800-63 AAL."
+        },
+        "phishing_resistant": {
+          "type": "boolean",
+          "description": "Phishing-resistant authentication required: subject amr holds hwk, phr or phrh; missing = step-up."
+        },
+        "device": {
+          "$ref": "#/$defs/DeviceRequirement"
+        },
+        "network": {
+          "$ref": "#/$defs/NetworkRequirement"
+        },
+        "session": {
+          "$ref": "#/$defs/SessionLimits"
+        },
+        "reauth": {
+          "$ref": "#/$defs/ReauthRule"
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskBands"
+        },
+        "risk_unavailable": {
+          "$ref": "#/$defs/RiskUnavailableAction"
+        },
+        "max_sessions": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Concurrent sessions of the subject; more = deny DENY_CONCURRENCY. Checked when the PIP gives session.active_count (KR-28 draft name)."
+        },
+        "failsafe": {
+          "$ref": "pep.v1.schema.json#/$defs/FailsafeMode",
+          "description": "PEP behaviour while the PDP is unreachable; allow is never valid for the two highest levels."
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "obligation.v1.schema.json"
+          },
+          "description": "Obligations every permit at this cell carries; a PEP that cannot carry them out gets a deny (DENY_OBLIGATION_UNSUPPORTED)."
+        },
+        "decision_ttl_max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Upper bound of the decision ttl in seconds at this cell."
+        },
+        "workload": {
+          "$ref": "#/$defs/WorkloadRequirement"
+        },
+        "restricted": {
+          "$ref": "#/$defs/RestrictedAccess"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DeviceRequirement": {
+      "title": "DeviceRequirement",
+      "type": "object",
+      "properties": {
+        "trust": {
+          "$ref": "#/$defs/DeviceTrust"
+        },
+        "max_patch_age_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "antivirus": {
+          "type": "boolean"
+        },
+        "disk_encryption": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "trust"
+      ],
+      "additionalProperties": false
+    },
+    "NetworkRequirement": {
+      "title": "NetworkRequirement",
+      "type": "object",
+      "description": "Allowed network zones (context.network_zone). Outside them (or from external, internet, remote when no zones are listed) is remote access; remote deny or unlisted = deny DENY_NETWORK. No zone given while a condition needs it = EVAL_ATTRIBUTE_MISSING. [draft]",
+      "properties": {
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Allowed network zones (context.network_zone); empty = any."
+        },
+        "remote": {
+          "$ref": "#/$defs/RemoteAccess"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RestrictedAccess": {
+      "title": "RestrictedAccess",
+      "type": "object",
+      "description": "Restricted access instead of a deny (KR-35, NIST SP 1800-35 C-6 and H-6): when the device or network condition named in when is not met, an action listed in actions is still allowed with these obligations (result permit_conditional, reason ALLOW_RESTRICTED). Another action, a PEP that does not report every obligation type in its capabilities, and an unknown attribute keep the deny. A level for N2SF grade C may not fall back on the device (meta-policy); adding it to a cell relaxes the cell. [draft]",
+      "properties": {
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RestrictedCondition"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Conditions that fall back to restricted access instead of DENY_DEVICE or DENY_NETWORK. The cell must have that condition."
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Actions allowed under the restriction; empty or left out = [read]."
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "obligation.v1.schema.json"
+          },
+          "minItems": 1,
+          "description": "What the PEP must enforce, e.g. download_block, clipboard_block, watermark (catalog obligation_types)."
+        }
+      },
+      "required": [
+        "when",
+        "obligations"
+      ],
+      "additionalProperties": false
+    },
+    "RestrictedCondition": {
+      "title": "RestrictedCondition",
+      "type": "string",
+      "enum": [
+        "device",
+        "network"
+      ],
+      "description": "A mandatory condition restricted access can stand in for (KR-35). [draft]"
+    },
+    "SessionLimits": {
+      "title": "SessionLimits",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Session lifetime in seconds."
+        },
+        "idle": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Idle timeout in seconds."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReauthRule": {
+      "title": "ReauthRule",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "period": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds after auth_time when the subject must authenticate again (step-up)."
+        },
+        "on_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Actions that always need a fresh authentication (max_age)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RiskBands": {
+      "title": "RiskBands",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "step_up": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "risk.score from which step-up is asked (initial 40, [choice])."
+        },
+        "deny": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "risk.score from which the result is a deny DENY_RISK (initial 70, [choice])."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RiskUnavailableAction": {
+      "title": "RiskUnavailableAction",
+      "type": "string",
+      "enum": [
+        "deny",
+        "open"
+      ],
+      "description": "Without a risk score: deny or go on. [draft]"
+    },
+    "WorkloadRequirement": {
+      "title": "WorkloadRequirement",
+      "type": "object",
+      "description": "Workload classes: service identity instead of loa (800-207A). [draft]",
+      "properties": {
+        "identity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkloadIdentity"
+          },
+          "minItems": 1,
+          "description": "Identity proofs that are all required (mtls, workload_token); the PEP passes the presented ones in subject.properties.identity_proofs (KR-28 draft name)."
+        },
+        "token_ttl_max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Longest credential lifetime accepted in seconds (subject.properties.token_ttl, KR-28 draft name)."
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Allowed paths or network zones."
+        }
+      },
+      "required": [
+        "identity"
+      ],
+      "additionalProperties": false
+    },
+    "WorkloadIdentity": {
+      "title": "WorkloadIdentity",
+      "type": "string",
+      "enum": [
+        "mtls",
+        "workload_token"
+      ],
+      "description": "[draft]"
+    },
+    "AllowPolicyRef": {
+      "title": "AllowPolicyRef",
+      "type": "object",
+      "properties": {
+        "policy_set": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$",
+          "description": "PolicySet with the default allow policies (work permissions)."
+        },
+        "combining": {
+          "$ref": "#/$defs/ModelCombining"
+        }
+      },
+      "required": [
+        "policy_set"
+      ],
+      "additionalProperties": false
+    },
+    "ModelCombining": {
+      "title": "ModelCombining",
+      "type": "string",
+      "enum": [
+        "deny-overrides",
+        "first-applicable",
+        "all-must-permit"
+      ],
+      "description": "Combining of the allow policies (default deny-overrides). No applicable policy is always a deny. [draft]"
+    },
+    "ResponseRuleRefs": {
+      "title": "ResponseRuleRefs",
+      "type": "object",
+      "description": "Default response rules of the model. [draft]",
+      "properties": {
+        "detection_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "DetectionRule names."
+        },
+        "response_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+          },
+          "description": "ResponseRule names."
+        }
+      },
+      "additionalProperties": false
+    },
+    "StandardMapping": {
+      "title": "StandardMapping",
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "description": "Model item, e.g. matrix.user.C.device or response.RR-4."
+        },
+        "standard": {
+          "type": "string",
+          "description": "N2SF, NIST SP 800-207, NIST SP 800-63-4, NIST SP 1800-35, KISA ZT 2.0 ..."
+        },
+        "clause": {
+          "type": "string",
+          "description": "Control or clause ID (e.g. DA-3(2), 800-63B-4 2.2.3, scenario C-4)."
+        },
+        "strength": {
+          "$ref": "#/$defs/ClaimStrength"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "standard",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
+    "SubjectClassKind": {
+      "title": "SubjectClassKind",
+      "type": "string",
+      "enum": [
+        "human",
+        "workload"
+      ],
+      "description": "workload classes use the workload requirement instead of loa. [draft]"
+    },
+    "DeviceTrust": {
+      "title": "DeviceTrust",
+      "type": "string",
+      "enum": [
+        "none",
+        "registered",
+        "managed",
+        "compliant"
+      ],
+      "description": "Lowest device state: not checked, registered, managed, compliant. Not met = deny DENY_DEVICE; step-up never lifts it (M-4). [draft]"
+    },
+    "RemoteAccess": {
+      "title": "RemoteAccess",
+      "type": "string",
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "description": "Access from outside the listed zones. [draft]"
+    },
+    "ClaimStrength": {
+      "title": "ClaimStrength",
+      "type": "string",
+      "enum": [
+        "required",
+        "recommended",
+        "choice"
+      ],
+      "description": "[required] the standard says SHALL, [recommended] SHOULD, [choice] K-ZTOP initial value. [draft]"
+    }
+  }
+}

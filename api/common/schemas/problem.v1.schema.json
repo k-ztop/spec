@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/common/schemas/problem.v1.schema.json",
+  "title": "Problem",
+  "description": "RFC 9457 Problem Details used by every K-ZTOP-defined REST API (D35). type = https://github.com/k-ztop/spec/blob/main/problems/<code>.md (D61, SP-1). The F1 AuthZEN endpoints follow AuthZEN error handling instead.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Problem type URL.",
+      "format": "uri",
+      "pattern": "^https://github\\.com/k-ztop/spec/blob/main/problems/[a-z][a-z0-9_]*\\.md$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short summary in the language chosen by Accept-Language (ko, en)."
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "detail": {
+      "type": "string"
+    },
+    "instance": {
+      "type": "string",
+      "description": "URI reference of this occurrence."
+    },
+    "request_id": {
+      "type": "string",
+      "description": "X-Request-ID of the request. [draft] extension member."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProblemFieldError"
+      },
+      "description": "Field-level errors for invalid_request and validation_failed. [draft] extension member."
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status"
+  ],
+  "$defs": {
+    "ProblemFieldError": {
+      "title": "ProblemFieldError",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "JSON Pointer (RFC 6901) to the field."
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "message"
+      ]
+    }
+  }
+}

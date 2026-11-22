@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/validate_request.v1.schema.json",
+  "title": "ValidateRequest",
+  "description": "M5 Validate: syntax, conflict, schema and connection test.",
+  "type": "object",
+  "properties": {
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/resource_envelope.v1.schema.json"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "resources"
+  ]
+}

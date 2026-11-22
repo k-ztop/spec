@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/resource_list.v1.schema.json",
+  "title": "ResourceList",
+  "description": "M2 List response (cursor paging, D35).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/resource_envelope.v1.schema.json"
+      }
+    },
+    "next_page_token": {
+      "type": "string",
+      "description": "Absent or empty on the last page."
+    }
+  },
+  "required": [
+    "items"
+  ]
+}

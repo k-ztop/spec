@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/loa_mapping.v1.schema.json",
+  "title": "LoaMapping",
+  "description": "Mapping of IdP acr/amr to K-ZTOP levels loa1~loa3 (D15, TTA-3 5.14, G-5). [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "LoaMapping"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/LoaMappingSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "LoaMappingSpec": {
+      "title": "LoaMappingSpec",
+      "type": "object",
+      "properties": {
+        "idp": {
+          "type": "string",
+          "description": "IdentityProvider name; empty means the built-in IdP."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoaRule"
+          },
+          "description": "Evaluated in order; the first match wins.",
+          "minItems": 1
+        },
+        "sms_allowed": {
+          "type": "boolean",
+          "description": "SMS is a restricted authenticator and can be turned off (D15).",
+          "default": true
+        },
+        "step_up_max_age": {
+          "type": "integer",
+          "description": "Default OIDC max_age in seconds for step-up re-authentication (D64).",
+          "minimum": 0,
+          "default": 300
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "additionalProperties": false
+    },
+    "LoaRule": {
+      "title": "LoaRule",
+      "type": "object",
+      "properties": {
+        "acr": {
+          "type": "string",
+          "description": "acr value sent by the IdP (exact match)."
+        },
+        "amr_all": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "All of these amr values must be present (RFC 8176)."
+        },
+        "amr_any": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "At least one of these amr values must be present."
+        },
+        "loa": {
+          "$ref": "loa.v1.schema.json"
+        }
+      },
+      "required": [
+        "loa"
+      ]
+    }
+  }
+}

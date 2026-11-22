@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/risk.v1.schema.json",
+  "title": "Risk",
+  "description": "Risk score (D57). 0..100, higher means riskier. Trust shown on screens and in KISA compatibility = 100 - score and is never stored (TTA-3 5.6).",
+  "type": "object",
+  "properties": {
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "description": "Reason codes, e.g. NEW_DEVICE."
+    },
+    "factors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RiskFactor"
+      },
+      "description": "[draft]"
+    },
+    "source": {
+      "type": "string",
+      "description": "Producer, e.g. rule-engine."
+    },
+    "ttl": {
+      "type": "integer",
+      "description": "Seconds the score stays valid.",
+      "minimum": 0
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Rule or model version, e.g. rules-0.9."
+    },
+    "completeness": {
+      "$ref": "observation.v1.schema.json#/$defs/QualityStatus",
+      "description": "Whether all inputs of the model were present. A missing input never gives a complete 0 (D140). [draft]"
+    },
+    "raw_score": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "description": "The producer's own score or level before conversion by the Source's registered score model (score_model). The PCH sets it; score is then on the common scale (PCH-T18). [draft]"
+    },
+    "score_model": {
+      "type": "string",
+      "description": "model_version of the Source's registered score model that converted raw_score to score (source.v1 score_models). Absent = sent on the common scale. [draft]"
+    }
+  },
+  "required": [
+    "score",
+    "source",
+    "ttl",
+    "model_version"
+  ],
+  "$defs": {
+    "RiskFactor": {
+      "title": "RiskFactor",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name",
+        "score"
+      ]
+    }
+  }
+}

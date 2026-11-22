@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/policy.v1.schema.json",
+  "title": "Policy",
+  "description": "Policy (TTA-3 5.7).",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "Policy"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/PolicySpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "PolicySpec": {
+      "title": "PolicySpec",
+      "type": "object",
+      "properties": {
+        "engine": {
+          "$ref": "#/$defs/PolicyEngine"
+        },
+        "language": {
+          "type": "string",
+          "description": "rego, cedar, xacml ..."
+        },
+        "source": {
+          "$ref": "#/$defs/PolicySource"
+        },
+        "profile": {
+          "type": "string",
+          "description": "Profile this policy applies to."
+        }
+      },
+      "required": [
+        "engine",
+        "language",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "PolicyEngine": {
+      "title": "PolicyEngine",
+      "type": "string",
+      "enum": [
+        "opa",
+        "cedar",
+        "xacml",
+        "external"
+      ]
+    },
+    "PolicySource": {
+      "title": "PolicySource",
+      "type": "object",
+      "description": "Exactly one of inline or git.",
+      "properties": {
+        "inline": {
+          "type": "string",
+          "description": "Policy text."
+        },
+        "git": {
+          "$ref": "#/$defs/GitSource"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "GitSource": {
+      "title": "GitSource",
+      "type": "object",
+      "description": "[draft] fields.",
+      "properties": {
+        "repo": {
+          "type": "string",
+          "format": "uri"
+        },
+        "ref": {
+          "type": "string",
+          "description": "Branch, tag or commit."
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "path"
+      ]
+    }
+  }
+}

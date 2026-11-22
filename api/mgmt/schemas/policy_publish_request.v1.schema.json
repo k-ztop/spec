@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/policy_publish_request.v1.schema.json",
+  "title": "PolicyPublishRequest",
+  "description": "M7 Publish: deploy a policy set version; an older version means rollback. The content digest must equal the approved one.",
+  "type": "object",
+  "properties": {
+    "policy_set": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target": {
+      "type": "string",
+      "description": "Deployment target, e.g. all or a PEP group. [draft]"
+    }
+  },
+  "required": [
+    "policy_set",
+    "version"
+  ]
+}

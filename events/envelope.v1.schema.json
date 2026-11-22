@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/envelope.v1.schema.json",
+  "title": "CloudEvent",
+  "description": "CloudEvents 1.0 structured-mode JSON envelope with K-ZTOP extensions (TTA-4 5.2, 5.3). data is validated by the schema named in dataschema. Extension attribute names are lower-case letters and digits only (CloudEvents rule). Type-specific required extensions (decisionid, policyrev, pepid) are checked by events/rules.v1.schema.json.",
+  "type": "object",
+  "properties": {
+    "specversion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "description": "UUIDv7 (D35). Duplicate removal key.",
+      "format": "uuid"
+    },
+    "source": {
+      "type": "string",
+      "description": "/ztop/<tenant>/<component>/<instance>, e.g. /ztop/default/pdp/pdp-0.",
+      "pattern": "^/ztop/[a-z][a-z0-9-]{2,31}/[a-z0-9-]+/[A-Za-z0-9._-]+$"
+    },
+    "type": {
+      "type": "string",
+      "description": "kr.ztop.<type>.v1 (D33).",
+      "pattern": "^kr\\.ztop\\.[a-z]+\\.v[0-9]+$"
+    },
+    "time": {
+      "type": "string",
+      "description": "RFC 3339 UTC. Mandatory in K-ZTOP.",
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Target resource or subject ID."
+    },
+    "datacontenttype": {
+      "type": "string",
+      "description": "application/json (Avro on the internal bus)."
+    },
+    "dataschema": {
+      "type": "string",
+      "description": "https://github.com/k-ztop/spec/blob/main/events/<type>.v1.schema.json (D61, SP-1). Mandatory in K-ZTOP.",
+      "format": "uri",
+      "pattern": "^https://github\\.com/k-ztop/spec/blob/main/events/[a-z_]+\\.v[0-9]+\\.schema\\.json$"
+    },
+    "tenantid": {
+      "type": "string",
+      "description": "Tenant (K-ZTOP extension). Same as data.tenant_id.",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "requestid": {
+      "type": "string",
+      "description": "X-Request-ID of the originating request. Required for request-originated events."
+    },
+    "sessionid": {
+      "type": "string",
+      "description": "User session."
+    },
+    "decisionid": {
+      "type": "string",
+      "description": "Decision ID. Required for decision, enforcement and violation events.",
+      "format": "uuid"
+    },
+    "policyrev": {
+      "type": "string",
+      "description": "Bundle revision. Required for decision events.",
+      "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+    },
+    "pepid": {
+      "type": "string",
+      "description": "Enforcement point. Required for enforcement and sync events."
+    },
+    "traceparent": {
+      "type": "string",
+      "description": "W3C Trace Context (CloudEvents Distributed Tracing extension).",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+    },
+    "sequence": {
+      "type": "string",
+      "description": "CloudEvents Sequence extension: per-source counter, 20-digit zero-padded decimal string, starts at 1 per instance start (D44, D60, D62).",
+      "pattern": "^[0-9]{20}$"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true,
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Event data; see dataschema."
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "time",
+    "dataschema",
+    "tenantid",
+    "sequence",
+    "data"
+  ]
+}

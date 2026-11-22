@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/enforcement.v1.schema.json",
+  "title": "EnforcementEventData",
+  "description": "kr.ztop.enforcement.v1 - PEP enforcement (TTA-4 5.5.2). OCSF: Web Resource Access Activity (6004); block/quarantine commands Network Remediation Activity (7004). [draft] type fields.",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    },
+    "pep_type": {
+      "$ref": "../data-model/pep.v1.schema.json#/$defs/PepType"
+    },
+    "obligations_applied": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "$ref": "#/$defs/EnforcementResult"
+    },
+    "mode": {
+      "$ref": "#/$defs/EnforcementMode"
+    },
+    "command": {
+      "$ref": "../data-model/enforcement_command_type.v1.schema.json",
+      "description": "Command type when enforcing an F5 command."
+    },
+    "aggregate": {
+      "$ref": "decision.v1.schema.json#/$defs/DecisionAggregate",
+      "description": "Present when this event stands for several identical simple permits the PEP enforced in one window (same subject, resource, action, mode, PEP and session; O grade, no obligations): the first is written in full, the rest are counted, as for decision events. [draft]"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity",
+    "pep_type",
+    "result"
+  ],
+  "$defs": {
+    "EnforcementResult": {
+      "title": "EnforcementResult",
+      "type": "string",
+      "enum": [
+        "enforced",
+        "failed",
+        "partial"
+      ]
+    },
+    "EnforcementMode": {
+      "title": "EnforcementMode",
+      "type": "string",
+      "enum": [
+        "online",
+        "cache",
+        "offline"
+      ]
+    }
+  }
+}

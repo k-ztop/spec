@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/runtime/schemas/authzen_configuration.v1.schema.json",
+  "title": "AuthzenConfiguration",
+  "description": "AuthZEN 1.0 PDP metadata at /.well-known/authzen-configuration (section 9). policy_decision_point is the tenant PDP URL.",
+  "type": "object",
+  "properties": {
+    "policy_decision_point": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_evaluation_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_evaluations_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "search_subject_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "search_resource_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "search_action_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signed_metadata": {
+      "type": "string",
+      "description": "JWT."
+    }
+  },
+  "required": [
+    "policy_decision_point",
+    "access_evaluation_endpoint"
+  ]
+}

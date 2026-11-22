@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/simulate_response.v1.schema.json",
+  "title": "SimulateResponse",
+  "description": "M6 Simulate response. replay is the evidence view (default) of RP-03; impact answers an impact review (G-13). [draft]",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/decision.v1.schema.json"
+      }
+    },
+    "replay": {
+      "$ref": "#/$defs/ReplayEvidence"
+    },
+    "impact": {
+      "$ref": "#/$defs/ImpactResult"
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "$defs": {
+    "ReplayEvidence": {
+      "title": "ReplayEvidence",
+      "type": "object",
+      "description": "[draft] RP-03.",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "policy_revision": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{2,31}:[a-z0-9]([a-z0-9._-]*[a-z0-9])?@[0-9]+$"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "request_summary": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>",
+          "description": "Masked request summary."
+        },
+        "risk_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "exception_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reevaluable": {
+          "type": "boolean",
+          "description": "False when no evidence snapshot exists or it expired."
+        }
+      },
+      "required": [
+        "decision_id",
+        "policy_revision",
+        "reevaluable"
+      ]
+    },
+    "ImpactResult": {
+      "title": "ImpactResult",
+      "type": "object",
+      "properties": {
+        "evaluated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "permit_to_deny": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deny_to_permit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations_changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_reevaluable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImpactSample"
+          },
+          "description": "Up to 100 changed decisions."
+        }
+      },
+      "required": [
+        "evaluated",
+        "changed"
+      ]
+    },
+    "ImpactSample": {
+      "title": "ImpactSample",
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "subject": {
+          "$ref": "../../../data-model/entity_ref.v1.schema.json"
+        },
+        "resource": {
+          "$ref": "../../../data-model/entity_ref.v1.schema.json"
+        },
+        "action": {
+          "type": "string"
+        },
+        "before": {
+          "$ref": "#/$defs/ImpactOutcome"
+        },
+        "after": {
+          "$ref": "#/$defs/ImpactOutcome"
+        }
+      },
+      "required": [
+        "decision_id",
+        "before",
+        "after"
+      ]
+    },
+    "ImpactOutcome": {
+      "title": "ImpactOutcome",
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "decision"
+      ]
+    }
+  }
+}

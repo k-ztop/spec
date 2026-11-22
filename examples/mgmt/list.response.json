@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "apiVersion": "kr.ztop/v1",
+      "kind": "Policy",
+      "metadata": {
+        "tenant_id": "default",
+        "name": "web-portal-grade",
+        "uid": "0192f3d0-0000-7000-8000-000000000003",
+        "version": 7,
+        "labels": {
+          "profile": "n2sf"
+        },
+        "created_at": "2026-10-15T00:00:00Z",
+        "created_by": "0192f000-0000-7000-8000-00000000a003",
+        "updated_at": "2026-10-16T08:00:00Z",
+        "updated_by": "0192f000-0000-7000-8000-00000000a003"
+      },
+      "spec": {
+        "engine": "opa",
+        "language": "rego",
+        "source": {
+          "inline": "package ztop.web\n\ndefault allow := false\n"
+        }
+      },
+      "status": {
+        "phase": "Published",
+        "observed_version": 7
+      }
+    }
+  ],
+  "next_page_token": "Y3Vyc29yOjI"
+}

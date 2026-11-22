@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/catalog/catalog.v1.schema.json",
+  "title": "Catalog",
+  "description": "Format of the code catalogs in data-model/catalog/*.yaml (reason codes, obligation types, actions, entity types, attributes, CAEP events).",
+  "type": "object",
+  "properties": {
+    "catalog": {
+      "type": "string",
+      "pattern": "^[a-z_]+$"
+    },
+    "description": {
+      "$ref": "../localized_text.v1.schema.json"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CatalogCode"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "catalog",
+    "entries"
+  ],
+  "$defs": {
+    "CatalogCode": {
+      "title": "CatalogCode",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CatalogStatus"
+        },
+        "source": {
+          "type": "string",
+          "description": "Decision or document reference, e.g. TTA-3 5.4."
+        },
+        "description": {
+          "$ref": "../localized_text.v1.schema.json"
+        }
+      },
+      "required": [
+        "code",
+        "status",
+        "description"
+      ]
+    },
+    "CatalogStatus": {
+      "title": "CatalogStatus",
+      "type": "string",
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ]
+    }
+  }
+}

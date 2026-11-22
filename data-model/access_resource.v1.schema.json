@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/access_resource.v1.schema.json",
+  "title": "AccessResource",
+  "description": "AuthZEN 1.0 Resource with K-ZTOP standard properties (TTA-3 5.3). Not the managed 'Resource' kind.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Resource type from the catalog (web_page, file, server, database ...)."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "properties": {
+      "$ref": "#/$defs/ResourceProperties"
+    }
+  },
+  "required": [
+    "type",
+    "id"
+  ],
+  "$defs": {
+    "ResourceProperties": {
+      "title": "ResourceProperties",
+      "type": "object",
+      "properties": {
+        "n2sf_grade": {
+          "$ref": "n2sf_grade.v1.schema.json"
+        },
+        "owner_org": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string",
+          "description": "Data classification label."
+        },
+        "zone": {
+          "type": "string",
+          "description": "Location zone."
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "existingJavaType": "java.util.Map<String, String>"
+        }
+      }
+    }
+  }
+}

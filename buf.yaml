@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Buf workspace configuration with the runtime and SPI protobuf modules and lint rules.
+
+# Protobuf workspace: runtime (F1 gRPC profile, F5 Connect) and extension SPI.
+version: v2
+modules:
+  - path: api/runtime/proto
+  - path: api/spi/proto
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

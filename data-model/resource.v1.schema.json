@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/resource.v1.schema.json",
+  "title": "Resource",
+  "description": "Protected resource registration (D81). Not the AuthZEN resource entity (see access_resource).",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "Resource"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/ResourceSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "ResourceSpec": {
+      "title": "ResourceSpec",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "n2sf_grade": {
+          "$ref": "n2sf_grade.v1.schema.json"
+        },
+        "owner_org": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "existingJavaType": "java.util.Map<String, String>"
+        },
+        "admission_ref": {
+          "type": "string",
+          "description": "Per-resource admission condition, set by the resource admin (D74)."
+        },
+        "site_ref": {
+          "type": "string",
+          "description": "Site the resource belongs to (D127); absent = matched by a Site selector or the default site. [draft]"
+        },
+        "level": {
+          "type": "string",
+          "description": "Level name of the site's policy model; absent = derived from n2sf_grade (ModelLevel.n2sf_grades). [draft]"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

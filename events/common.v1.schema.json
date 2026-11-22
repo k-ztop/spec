@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/common.v1.schema.json",
+  "title": "EventCommon",
+  "description": "Common data fields of every K-ZTOP event (TTA-4 5.4). Each type schema repeats these properties so generated types stay flat; speccheck verifies they match.",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity"
+  ]
+}

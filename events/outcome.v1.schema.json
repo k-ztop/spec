@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/outcome.v1.schema.json",
+  "title": "EventOutcome",
+  "description": "Event outcome (TTA-4 5.4).",
+  "type": "string",
+  "enum": [
+    "success",
+    "failure",
+    "allow",
+    "deny"
+  ]
+}

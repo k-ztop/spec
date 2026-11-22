@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718304",
+  "source": "/ztop/default/pip/pip-0",
+  "type": "kr.ztop.signal.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/signal.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000000077",
+  "sessionid": "s-9f2",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "service",
+      "id": "edr-transmitter"
+    },
+    "target": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "action": "session_revoked",
+    "outcome": "success",
+    "severity": "high",
+    "set_event_type": "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+    "transmitter": "https://edr.example.org",
+    "processing": {
+      "cache_invalidated": true,
+      "command_sent": "revoke_session"
+    }
+  }
+}

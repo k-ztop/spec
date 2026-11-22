@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/severity.v1.schema.json",
+  "title": "EventSeverity",
+  "description": "Event severity (TTA-4 5.4).",
+  "type": "string",
+  "enum": [
+    "info",
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ]
+}

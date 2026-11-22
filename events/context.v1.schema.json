@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/context.v1.schema.json",
+  "title": "ContextEventData",
+  "description": "kr.ztop.context.v1 - a committed change of an entity's policy context (RFC 0001 3.7, D145): new observation, expiry, retraction or catalog change. actor is the component that committed it (workload ztop-pip), action is context_changed. Values are left out (read a snapshot); consumers dedupe and keep a durable cursor. OCSF: Entity Management (3004). [draft]",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    },
+    "entity": {
+      "$ref": "../data-model/context_entity_ref.v1.schema.json",
+      "description": "Entity whose context changed."
+    },
+    "changed_attributes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+      },
+      "minItems": 1
+    },
+    "context_revision": {
+      "type": "integer",
+      "description": "Entity revision after the change. Per-entity order; the envelope sequence keeps its D60 meaning (per publishing instance).",
+      "minimum": 0
+    },
+    "cause": {
+      "$ref": "#/$defs/ContextChangeCause"
+    },
+    "origin_event_id": {
+      "type": "string",
+      "description": "event_id of the observation (or SET jti) that started it; SSF does not send a change back to the transmitter it came from."
+    },
+    "causation_id": {
+      "type": "string",
+      "description": "Receipt or event that directly caused this change."
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity",
+    "entity",
+    "changed_attributes",
+    "context_revision",
+    "cause"
+  ],
+  "$defs": {
+    "ContextChangeCause": {
+      "title": "ContextChangeCause",
+      "type": "string",
+      "enum": [
+        "observation",
+        "expiry",
+        "retraction",
+        "catalog_change"
+      ]
+    }
+  }
+}

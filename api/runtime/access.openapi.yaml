@@ -1,0 +1,284 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: OpenAPI definition of the access evaluation API, an AuthZEN 1.0 profile between PEP and PDP.
+
+openapi: 3.1.1
+info:
+  title: K-ZTOP F1 Evaluate (AuthZEN 1.0 profile)
+  version: 0.9.0-draft
+  summary: PEP -> PDP access decisions, OpenID AuthZEN Authorization API 1.0 with K-ZTOP extensions.
+  description: |
+    F1 `Evaluate` follows OpenID AuthZEN Authorization API 1.0 (Final, 2026-01-11) and adds
+    K-ZTOP members only inside `properties` and `context` (TTA-2 5.3).
+
+    - A deny is `200` with `decision: false`. A conditional result (step-up etc.) is
+      `decision: false` plus `context.obligations`.
+    - Errors follow AuthZEN 10.1.2: only 400, 401, 403 and 500, body is an error message string.
+      RFC 9457 is not required here.
+    - Receivers ignore unknown members (AuthZEN 10.1.1).
+    - The PEP authenticates with its mTLS certificate (issued by F5 enrollment). `context.pep_id`
+      must equal the identity derived from the verified certificate, otherwise 403.
+    - Properties outside the sender's attribute contract are not used for N2SF C/S decisions.
+    - Decision tokens (D21) are verified with the tenant JWKS at `/.well-known/jwks.json` (D66)
+      using the full verification profile of TTA-2 5.3.5.
+    - gRPC profile: `ztop.access.v1.AccessService` (api/runtime/proto, draft).
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+  - url: https://{tenant}.{server}
+    description: Tenant host (D34).
+    variables:
+      tenant:
+        default: default
+      server:
+        default: ztop.example.org
+security:
+  - pepMtls: []
+tags:
+  - name: evaluation
+  - name: search
+  - name: metadata
+  - name: revocation
+paths:
+  /access/v1/evaluation:
+    post:
+      tags: [evaluation]
+      operationId: Evaluate
+      summary: Decide one access request (AuthZEN section 6).
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../../data-model/access_evaluation_request.v1.schema.json'
+      responses:
+        '200':
+          description: Decision. A deny is also 200.
+          headers:
+            X-Request-ID:
+              $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '../../data-model/decision.v1.schema.json'
+        '400':
+          $ref: '#/components/responses/AuthzenError'
+        '401':
+          $ref: '#/components/responses/AuthzenError'
+        '403':
+          $ref: '#/components/responses/AuthzenError'
+        '500':
+          $ref: '#/components/responses/AuthzenError'
+  /access/v1/evaluations:
+    post:
+      tags: [evaluation]
+      operationId: Evaluations
+      summary: Decide several access requests in one call (AuthZEN section 7).
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/access_evaluations_request.v1.schema.json'
+      responses:
+        '200':
+          description: Decisions in request order.
+          headers:
+            X-Request-ID:
+              $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/access_evaluations_response.v1.schema.json'
+        '400':
+          $ref: '#/components/responses/AuthzenError'
+        '401':
+          $ref: '#/components/responses/AuthzenError'
+        '403':
+          $ref: '#/components/responses/AuthzenError'
+        '500':
+          $ref: '#/components/responses/AuthzenError'
+  /access/v1/search/subject:
+    post:
+      tags: [search]
+      operationId: SearchSubject
+      summary: Subject search (AuthZEN section 8.4). Optional in K-ZTOP.
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/access_search_request.v1.schema.json'
+      responses:
+        '200':
+          $ref: '#/components/responses/SearchResult'
+        '400':
+          $ref: '#/components/responses/AuthzenError'
+        '401':
+          $ref: '#/components/responses/AuthzenError'
+        '403':
+          $ref: '#/components/responses/AuthzenError'
+        '500':
+          $ref: '#/components/responses/AuthzenError'
+  /access/v1/search/resource:
+    post:
+      tags: [search]
+      operationId: SearchResource
+      summary: Resource search (AuthZEN section 8.5). Optional in K-ZTOP.
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/access_search_request.v1.schema.json'
+      responses:
+        '200':
+          $ref: '#/components/responses/SearchResult'
+        '400':
+          $ref: '#/components/responses/AuthzenError'
+        '401':
+          $ref: '#/components/responses/AuthzenError'
+        '403':
+          $ref: '#/components/responses/AuthzenError'
+        '500':
+          $ref: '#/components/responses/AuthzenError'
+  /access/v1/search/action:
+    post:
+      tags: [search]
+      operationId: SearchAction
+      summary: Action search (AuthZEN section 8.6). Optional in K-ZTOP.
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/access_search_request.v1.schema.json'
+      responses:
+        '200':
+          $ref: '#/components/responses/SearchResult'
+        '400':
+          $ref: '#/components/responses/AuthzenError'
+        '401':
+          $ref: '#/components/responses/AuthzenError'
+        '403':
+          $ref: '#/components/responses/AuthzenError'
+        '500':
+          $ref: '#/components/responses/AuthzenError'
+  /.well-known/authzen-configuration:
+    get:
+      tags: [metadata]
+      operationId: GetAuthzenConfiguration
+      summary: PDP metadata (AuthZEN section 9).
+      security: []
+      responses:
+        '200':
+          description: PDP metadata.
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/authzen_configuration.v1.schema.json'
+  /access/v1/token-revocations:
+    post:
+      tags: [revocation]
+      operationId: RevokeDecisionTokens
+      summary: Revoke decision tokens of a session, a subject or by jti (RT-02). [draft]
+      description: |
+        Called by the component that ends a session or blocks a subject (management server
+        response action, runtime PA module, RP-01). The PDP finds the unexpired tokens it issued,
+        records their jti in `token_revocations` with a new `rev_gen` and stamps that generation
+        on every later token, so a receiver holding an older revocation list re-evaluates
+        (verification profile, basic design 3.1). Errors are RFC 9457 problems.
+      security:
+        - serviceMtls: []
+      parameters:
+        - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/token_revocation_request.v1.schema.json'
+      responses:
+        '200':
+          description: Revoked (revoked may be 0 when no unexpired token matched).
+          headers:
+            X-Request-ID:
+              $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/token_revocation_response.v1.schema.json'
+        '400':
+          $ref: '../common/common.openapi.yaml#/components/responses/BadRequest'
+        '401':
+          $ref: '../common/common.openapi.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '../common/common.openapi.yaml#/components/responses/Forbidden'
+        '500':
+          $ref: '../common/common.openapi.yaml#/components/responses/InternalError'
+        '503':
+          $ref: '../common/common.openapi.yaml#/components/responses/Unavailable'
+  /.well-known/jwks.json:
+    get:
+      tags: [metadata]
+      operationId: GetDecisionTokenKeys
+      summary: Tenant JWKS for decision token verification (D66).
+      description: |
+        Public keys of the tenant PDP for decision tokens (RFC 7517 JWK Set). Only algorithms on the
+        algorithm registry allow list; `none` and symmetric algorithms are refused.
+      security: []
+      responses:
+        '200':
+          description: JWK Set.
+          content:
+            application/jwk-set+json:
+              schema:
+                type: object
+                required: [keys]
+                properties:
+                  keys:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+components:
+  securitySchemes:
+    pepMtls:
+      type: mutualTLS
+      description: PEP client certificate issued by F5 enrollment. pep_id is derived from it.
+    serviceMtls:
+      type: mutualTLS
+      description: Certificate of a K-ZTOP component of the tenant (management server, runtime). [draft]
+  responses:
+    AuthzenError:
+      description: AuthZEN error (400, 401, 403, 500). Body is an error message string.
+      headers:
+        X-Request-ID:
+          $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+      content:
+        text/plain:
+          schema:
+            type: string
+    SearchResult:
+      description: Search results.
+      headers:
+        X-Request-ID:
+          $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/access_search_response.v1.schema.json'

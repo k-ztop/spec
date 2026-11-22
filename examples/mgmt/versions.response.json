@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "version": 3,
+      "operation": "apply",
+      "changed_at": "2026-10-23T09:12:00Z",
+      "changed_by": "0192f000-0000-7000-8000-00000000a003",
+      "digest": "sha256:9f0c7a1e5b2d4c3a8e6f1b0d2c4a6e8f0b1d3c5e7a9b2c4d6e8f0a1b3c5d7e9f",
+      "phase": "InReview"
+    },
+    {
+      "version": 2,
+      "operation": "apply",
+      "changed_at": "2026-10-21T14:58:00Z",
+      "changed_by": "0192f000-0000-7000-8000-00000000a003",
+      "digest": "sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+      "phase": "Published"
+    },
+    {
+      "version": 1,
+      "operation": "apply",
+      "changed_at": "2026-10-18T09:14:00Z",
+      "digest": "sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "phase": "Published"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/access_subject.v1.schema.json",
+  "title": "AccessSubject",
+  "description": "AuthZEN 1.0 Subject with K-ZTOP standard properties (TTA-3 5.3). Unknown properties are allowed and must be ignored by receivers that do not know them (AuthZEN 10.1.1).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "user, service, device or workload."
+    },
+    "id": {
+      "type": "string",
+      "description": "Subject ID. For people and services this is the IdP 'sub'; (properties.issuer, id) identifies the principal.",
+      "minLength": 1
+    },
+    "properties": {
+      "$ref": "#/$defs/SubjectProperties"
+    }
+  },
+  "required": [
+    "type",
+    "id"
+  ],
+  "$defs": {
+    "DeviceIdKind": {
+      "title": "DeviceIdKind",
+      "type": "string",
+      "enum": [
+        "mac"
+      ],
+      "description": "What device_id is when it is not the device's canonical id (D175). mac: a MAC address the PEP saw (RADIUS Calling-Station-Id, lower case with colons). The PDP looks it up among the managed devices (device.posture mac_addresses): not found or on two devices = no device (DENY_DEVICE with DEVICE_NOT_MANAGED); found = that device with low device assurance, which meets the device condition up to S and not for C (DENY_DEVICE with DEVICE_ID_WEAK), since a MAC can be forged. Counts only within the PEP's attribute contract, like device_id. [draft]"
+    },
+    "SubjectProperties": {
+      "title": "SubjectProperties",
+      "type": "object",
+      "description": "Properties outside the sender's attribute contract (Pep.attribute_contract) are not used for C/S grade decisions (TTA-2 5.3.2).",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "description": "Identity issuer. Mandatory in K-ZTOP for user and service subjects.",
+          "format": "uri"
+        },
+        "acr": {
+          "type": "string",
+          "description": "Level of assurance (loa1..loa3) as verified by the IdP."
+        },
+        "amr": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Authentication methods (RFC 8176)."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "org": {
+          "type": "string",
+          "description": "Organization."
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "device_id_kind": {
+          "$ref": "#/$defs/DeviceIdKind"
+        },
+        "clearance": {
+          "type": "string",
+          "description": "N2SF clearance."
+        },
+        "auth_time": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Time of the last authentication (OIDC auth_time, seconds since the epoch) for reauth.period and max_age. [draft]"
+        }
+      }
+    }
+  }
+}

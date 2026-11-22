@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Git ignore rules for build output, Gradle caches and editor files.
+
+.build/
+gen/java/build/
+gen/java/.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store

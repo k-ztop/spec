@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/simulate_request.v1.schema.json",
+  "title": "SimulateRequest",
+  "description": "M6 Simulate: preview of requests against a policy set version, decision replay by decision_id (RP-03 pending), or impact review of a draft against recent decisions (G-13). A draft that is not saved yet can be sent in draft (UI-19).",
+  "type": "object",
+  "properties": {
+    "policy_set": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+    },
+    "version": {
+      "type": "integer",
+      "description": "PolicySet version to evaluate (the draft); latest when omitted. With draft, the base the draft is laid over.",
+      "minimum": 0
+    },
+    "draft": {
+      "$ref": "#/$defs/SimulationDraft"
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../data-model/access_evaluation_request.v1.schema.json"
+      }
+    },
+    "decision_id": {
+      "type": "string",
+      "description": "Replay this past decision.",
+      "format": "uuid"
+    },
+    "impact": {
+      "$ref": "#/$defs/ImpactReview"
+    }
+  },
+  "required": [
+    "policy_set"
+  ],
+  "$defs": {
+    "ImpactReview": {
+      "title": "ImpactReview",
+      "type": "object",
+      "description": "Re-evaluate recent decisions with baseline and draft (G-13). The draft is the version in version, or the unsaved draft in draft (UI-19). Masked attributes are filled from current PIP values; decisions that cannot be rebuilt are counted as not_reevaluable. [draft]",
+      "properties": {
+        "baseline_version": {
+          "type": "integer",
+          "description": "Version to compare with; the published one when omitted.",
+          "minimum": 0
+        },
+        "start_time": {
+          "type": "string",
+          "description": "Recent decisions from this time.",
+          "format": "date-time"
+        },
+        "end_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "filter": {
+          "type": "string",
+          "description": "AIP-160 over decision events."
+        },
+        "max_requests": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "default": 1000
+        }
+      },
+      "required": [
+        "start_time"
+      ]
+    },
+    "SimulationDraft": {
+      "title": "SimulationDraft",
+      "type": "object",
+      "description": "Unsaved draft (UI-19): evaluated in place of the stored content for requests and impact. Policies listed here replace stored policies of the same name or are added; policy_set replaces the set's spec. Nothing is stored, no approval is opened, and the server validates the draft first (422 on errors). [draft]",
+      "properties": {
+        "policy_set": {
+          "$ref": "../../../data-model/policy_set.v1.schema.json#/$defs/PolicySetSpec",
+          "description": "Draft spec of the policy set; the stored one when omitted."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DraftPolicy"
+          },
+          "maxItems": 100
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "DraftPolicy": {
+      "title": "DraftPolicy",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$",
+          "description": "Policy name (metadata.name); a new name adds a policy to the draft set."
+        },
+        "spec": {
+          "$ref": "../../../data-model/policy.v1.schema.json#/$defs/PolicySpec"
+        }
+      },
+      "required": [
+        "name",
+        "spec"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

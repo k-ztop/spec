@@ -1,0 +1,405 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+# Generated for the public edition from the full management API. Do not edit here.
+
+openapi: 3.1.1
+info:
+  title: K-ZTOP Management API - policy subset (public edition)
+  version: 0.9.0-draft
+  summary: Console and automation -> management server. Nine functions over declarative resources.
+  description: 'Policy part of the K-ZTOP tenant management API: Get, List, Apply, Delete, Validate,
+
+    Simulate and Publish over the kinds Policy, PolicySet, PolicyModel.
+
+    Every resource uses the envelope apiVersion kr.ztop/v1 / kind / metadata / spec / status;
+
+    kind schemas are in data-model/<kind>.v1.schema.json. {kind} in paths is the kebab-case
+
+    plural (Policy -> policies, PolicySet -> policy-sets).
+
+    Authentication for automation: OAuth 2.0 client credentials.
+
+    '
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+- url: https://{tenant}-admin.{server}
+  description: Tenant management host (UI-14); the user host is {tenant}.{server}.
+  variables:
+    tenant:
+      default: default
+    server:
+      default: ztop.example.org
+security:
+- adminOidc: []
+- automation: []
+tags:
+- name: resources
+  description: M1 Get, M2 List, M3 Apply, M4 Delete, M5 Validate.
+- name: policy
+  description: M6 Simulate, M7 Publish.
+paths:
+  /mgmt/v1/{kind}/{id}:
+    get:
+      tags:
+      - resources
+      operationId: Get
+      summary: M1 Get one resource.
+      parameters:
+      - $ref: '#/components/parameters/Kind'
+      - $ref: '#/components/parameters/Id'
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      - $ref: ../common/common.openapi.yaml#/components/parameters/AcceptLanguage
+      responses:
+        '200':
+          description: The resource. spec follows data-model/<kind>.v1.schema.json.
+          headers:
+            X-Request-ID:
+              $ref: ../common/common.openapi.yaml#/components/headers/XRequestId
+          content:
+            application/json:
+              schema:
+                $ref: ../../data-model/resource_envelope.v1.schema.json
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+    delete:
+      tags:
+      - resources
+      operationId: Delete
+      summary: M4 Delete one resource (for ResponseAction this cancels the action).
+      parameters:
+      - $ref: '#/components/parameters/Kind'
+      - $ref: '#/components/parameters/Id'
+      - name: version
+        in: query
+        required: false
+        description: Expected metadata.version (optimistic lock).
+        schema:
+          type: integer
+          minimum: 0
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '204':
+          description: Deleted.
+        '200':
+          description: Deletion needs approval; returns the result with phase InReview and approval_request.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/apply_response.v1.schema.json
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '409':
+          $ref: ../common/common.openapi.yaml#/components/responses/Conflict
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1/{kind}/{id}/versions:
+    get:
+      tags:
+      - resources
+      operationId: ListVersions
+      summary: Versions of one resource from its history, newest first. [draft]
+      description: Needs the same read permission as M1 Get on the kind. From the resource history (basic
+        design 4.9), without the documents. The history stays after a delete, so a deleted resource still
+        answers (its last line is operation delete); 404 only when the resource never existed.
+      parameters:
+      - $ref: '#/components/parameters/Kind'
+      - $ref: '#/components/parameters/Id'
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageSize
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageToken
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '200':
+          description: One page of versions.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/resource_version_list.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1/{kind}:
+    get:
+      tags:
+      - resources
+      operationId: List
+      summary: M2 List resources of one kind.
+      parameters:
+      - $ref: '#/components/parameters/Kind'
+      - $ref: ../common/common.openapi.yaml#/components/parameters/Filter
+      - $ref: ../common/common.openapi.yaml#/components/parameters/OrderBy
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageSize
+      - $ref: ../common/common.openapi.yaml#/components/parameters/PageToken
+      - $ref: ../common/common.openapi.yaml#/components/parameters/Watch
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '200':
+          description: One page, or a change stream with watch=true.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/resource_list.v1.schema.json
+            text/event-stream:
+              schema:
+                type: string
+                description: Each event data is one resource envelope (JSON). [draft]
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1:apply:
+    post:
+      tags:
+      - resources
+      operationId: Apply
+      summary: M3 Apply — declarative upsert of several kinds; also import.
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/apply_request.v1.schema.json
+          application/yaml:
+            schema:
+              type: string
+              description: Multi-document YAML of resources (same envelope).
+      responses:
+        '200':
+          description: Results per resource. Changes needing approval return phase InReview and approval_request.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/apply_response.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '409':
+          $ref: ../common/common.openapi.yaml#/components/responses/Conflict
+        '422':
+          $ref: ../common/common.openapi.yaml#/components/responses/UnprocessableEntity
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1:validate:
+    post:
+      tags:
+      - resources
+      operationId: Validate
+      summary: M5 Validate — syntax, conflict, schema and connection test without applying.
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/validate_request.v1.schema.json
+      responses:
+        '200':
+          description: Validation result (also when invalid).
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/validate_response.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1:simulate:
+    post:
+      tags:
+      - policy
+      operationId: Simulate
+      summary: M6 Simulate — preview, or decision replay with decision_id (RP-03 pending).
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/simulate_request.v1.schema.json
+      responses:
+        '200':
+          description: Decisions and, for replay, the evidence.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/simulate_response.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1:publish:
+    post:
+      tags:
+      - policy
+      operationId: PublishPolicy
+      summary: M7 Publish — deploy a policy set version; an older version is a rollback.
+      description: The server checks in one transaction that the version and digest equal the approved
+        ones.
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/policy_publish_request.v1.schema.json
+      responses:
+        '200':
+          description: Published; bundle_revision set.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/policy_publish_response.v1.schema.json
+        '202':
+          description: approval_required — waiting for approval; approval_request set.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/policy_publish_response.v1.schema.json
+        '400':
+          $ref: ../common/common.openapi.yaml#/components/responses/BadRequest
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../common/common.openapi.yaml#/components/responses/NotFound
+        '409':
+          $ref: ../common/common.openapi.yaml#/components/responses/Conflict
+        '422':
+          $ref: ../common/common.openapi.yaml#/components/responses/UnprocessableEntity
+        '500':
+          $ref: ../common/common.openapi.yaml#/components/responses/InternalError
+  /mgmt/v1/about:
+    get:
+      tags:
+      - audit
+      operationId: GetProductInfo
+      summary: Product, version, build and component versions (M-ADM-03, CM-04, S-16). Administrators
+        only. [draft]
+      parameters:
+      - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
+      responses:
+        '200':
+          description: Product information.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/product_info.v1.schema.json
+        '401':
+          $ref: ../common/common.openapi.yaml#/components/responses/Unauthenticated
+        '403':
+          $ref: ../common/common.openapi.yaml#/components/responses/Forbidden
+components:
+  securitySchemes:
+    adminOidc:
+      type: openIdConnect
+      openIdConnectUrl: https://auth.ztop.example.org/realms/ztop/.well-known/openid-configuration
+      description: Administrator login through the IdP slot with MFA. Example URL; the real one is the
+        installation's IdP.
+    automation:
+      type: oauth2
+      description: Automation clients (OAuth 2.0 client credentials).
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.ztop.example.org/realms/ztop/protocol/openid-connect/token
+          scopes: {}
+  parameters:
+    Kind:
+      name: kind
+      in: path
+      required: true
+      description: kebab-case plural of the kind (SP-16).
+      schema:
+        type: string
+        enum:
+        - policies
+        - policy-sets
+        - profiles
+        - catalog-entries
+        - peps
+        - providers
+        - identity-providers
+        - claim-mappings
+        - sources
+        - risk-rules
+        - policy-models
+        - sites
+        - detection-rules
+        - response-rules
+        - playbooks
+        - playbook-runs
+        - siem-targets
+        - webhooks
+        - roles
+        - admins
+        - keys
+        - settings
+        - resources
+        - change-requests
+        - approval-lines
+        - approval-requests
+        - approval-delegations
+        - trust-exceptions
+        - response-actions
+        - tenant-admissions
+        - principals
+        - loa-mappings
+        - provisioning-targets
+        - cas-clients
+        - radius-clients
+        - ldap-directories
+        - api-clients
+        - secrets
+        - notification-preferences
+        - notifications
+        - risk-scores
+        - audit-exports
+        - retention-policies
+        - admin-access-ips
+    Id:
+      name: id
+      in: path
+      required: true
+      description: metadata.name. [draft] metadata.uid is also accepted.
+      schema:
+        type: string

@@ -1,0 +1,67 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718301",
+  "source": "/ztop/default/pdp/pdp-0",
+  "type": "kr.ztop.decision.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/decision.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000018234",
+  "subject": "/demo/secret",
+  "requestid": "7f3c2a10-0000-4000-8000-000000000001",
+  "sessionid": "s-9f2",
+  "decisionid": "0192f3a1-7c2e-7d4b-9a11-3c5e7f901234",
+  "policyrev": "default:ps-main@42",
+  "pepid": "pep-web-01",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "target": {
+      "type": "web_page",
+      "id": "/demo/secret"
+    },
+    "action": "read",
+    "outcome": "deny",
+    "reason_codes": [
+      "STEP_UP_REQUIRED"
+    ],
+    "severity": "low",
+    "n2sf_grade": "C",
+    "request": {
+      "subject": {
+        "type": "user",
+        "id": "u-1024",
+        "properties": {
+          "acr": "loa2",
+          "groups": "hmac-sha256:default-mask-01:q1Zk3l0n2m3o4p5q6r7s8t9u0v1w2x3y4z5A6B7C8D9"
+        }
+      },
+      "resource": {
+        "type": "web_page",
+        "id": "/demo/secret"
+      },
+      "action": "read",
+      "context": {
+        "network_zone": "internal",
+        "pep_id": "pep-web-01"
+      }
+    },
+    "decision": false,
+    "obligations": [
+      {
+        "type": "step_up",
+        "params": {
+          "acr_values": "loa3",
+          "max_age": 300
+        }
+      }
+    ],
+    "latency_us": 820,
+    "trigger": "initial"
+  }
+}

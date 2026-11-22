@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/access_evaluation_request.v1.schema.json",
+  "title": "AccessEvaluationRequest",
+  "description": "One access evaluation (AuthZEN 1.0 section 6.1). Tokens are never sent as the subject; the PEP sends the verified {type, id, properties}.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "$ref": "access_subject.v1.schema.json"
+    },
+    "resource": {
+      "$ref": "access_resource.v1.schema.json"
+    },
+    "action": {
+      "$ref": "access_action.v1.schema.json"
+    },
+    "context": {
+      "$ref": "access_context.v1.schema.json"
+    }
+  },
+  "required": [
+    "subject",
+    "resource",
+    "action"
+  ]
+}

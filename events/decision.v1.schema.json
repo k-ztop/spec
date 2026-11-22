@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/decision.v1.schema.json",
+  "title": "DecisionEventData",
+  "description": "kr.ztop.decision.v1 - PDP decision (TTA-4 5.5.1). OCSF 1.9.0: Authorize Session (3003); per web request Web Resource Access Activity (6004). pii attributes in request are masked (hmac-sha256:<kid>:<base64url>). [draft] type fields.",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant (same as tenantid).",
+      "pattern": "^[a-z][a-z0-9-]{2,31}$"
+    },
+    "actor": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Acting subject."
+    },
+    "target": {
+      "$ref": "../data-model/entity_ref.v1.schema.json",
+      "description": "Target resource."
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "outcome.v1.schema.json"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "severity": {
+      "$ref": "severity.v1.schema.json"
+    },
+    "n2sf_grade": {
+      "$ref": "../data-model/n2sf_grade.v1.schema.json"
+    },
+    "request": {
+      "$ref": "#/$defs/DecisionRequestSummary"
+    },
+    "decision": {
+      "type": "boolean"
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "$ref": "../data-model/obligation.v1.schema.json"
+      }
+    },
+    "latency_us": {
+      "type": "integer",
+      "description": "PDP server processing time in microseconds. Not the only measure of the enforcement KPI (EX-02).",
+      "minimum": 0
+    },
+    "decision_token_jti": {
+      "type": "string",
+      "description": "jti of the decision token issued, if any (D21)."
+    },
+    "trust_exceptions": {
+      "type": "array",
+      "description": "Names of the Published TrustException resources that covered the request (KF-PDP-10, KR-16). [draft]",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trigger": {
+      "$ref": "#/$defs/DecisionTrigger"
+    },
+    "trigger_event_id": {
+      "type": "string",
+      "description": "Event that caused a re-evaluation (e.g. a signal event).",
+      "format": "uuid"
+    },
+    "sample_rate": {
+      "type": "number",
+      "description": "Sampling rate 0..1 when sampled; absent means all decisions are recorded.",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "result": {
+      "$ref": "../data-model/decision.v1.schema.json#/$defs/DecisionResult"
+    },
+    "model": {
+      "$ref": "../data-model/policy_model.v1.schema.json#/$defs/PolicyModelRef",
+      "description": "Policy model edition that decided (D127). [draft]"
+    },
+    "site": {
+      "type": "string",
+      "description": "Site the resource resolved to (D127). [draft]"
+    },
+    "matrix_cell": {
+      "$ref": "#/$defs/DecisionMatrixCell"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DecisionStage"
+      },
+      "description": "Result of each formula step in order (0 attributes ... 5 result). [draft]"
+    },
+    "aggregate": {
+      "$ref": "#/$defs/DecisionAggregate"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "actor",
+    "action",
+    "outcome",
+    "severity",
+    "request",
+    "decision",
+    "latency_us",
+    "trigger"
+  ],
+  "$defs": {
+    "DecisionAggregate": {
+      "title": "DecisionAggregate",
+      "type": "object",
+      "description": "Present when this event stands for several identical simple permits (same subject, resource, action, outcome, policy revision, PEP and session; O grade) in one window: the first decision is written in full, the rest are counted and written as one event at the end of the window. decision_id is the first decision's. [draft]",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Decisions after the first one in the window. The first is written as its own event with its decision id, so the window held count + 1 decisions."
+        },
+        "first_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Window length in seconds."
+        }
+      },
+      "required": [
+        "count",
+        "first_time",
+        "last_time",
+        "window_s"
+      ],
+      "additionalProperties": false
+    },
+    "DecisionRequestSummary": {
+      "title": "DecisionRequestSummary",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>",
+          "description": "subject {type, id, properties} with pii values masked."
+        },
+        "resource": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>",
+          "description": "resource {type, id, properties}."
+        },
+        "action": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": true,
+          "existingJavaType": "java.util.Map<String, Object>",
+          "description": "Part of the request context."
+        }
+      },
+      "required": [
+        "subject",
+        "resource",
+        "action"
+      ]
+    },
+    "DecisionTrigger": {
+      "title": "DecisionTrigger",
+      "type": "string",
+      "enum": [
+        "initial",
+        "reevaluation"
+      ]
+    },
+    "DecisionMatrixCell": {
+      "title": "DecisionMatrixCell",
+      "type": "object",
+      "description": "Cell used: subject classes merged and the level. [draft]",
+      "properties": {
+        "subject_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DecisionStage": {
+      "title": "DecisionStage",
+      "type": "object",
+      "description": "[draft]",
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/DecisionStageName"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      },
+      "required": [
+        "stage",
+        "passed"
+      ],
+      "additionalProperties": false
+    },
+    "DecisionStageName": {
+      "title": "DecisionStageName",
+      "type": "string",
+      "enum": [
+        "attributes",
+        "mandatory",
+        "risk",
+        "permission",
+        "step_up",
+        "result"
+      ],
+      "description": "Formula steps 0-5 (D127, M-2). [draft]"
+    }
+  }
+}

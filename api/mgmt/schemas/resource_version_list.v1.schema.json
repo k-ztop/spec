@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/resource_version_list.v1.schema.json",
+  "title": "ResourceVersionList",
+  "description": "Answer of GET /mgmt/v1/{kind}/{id}/versions: the versions of one resource from its history (basic design 4.9 \"리소스 이력\"), newest first, without the documents. The console offers only versions that exist, e.g. the policy set versions of M6 Simulate (version) with when, by whom and in which phase each was written, instead of numbering 1..metadata.version blindly. A deleted resource keeps its history; the delete itself is a line with operation delete. [draft]",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "Newest version first, at most page_size.",
+      "items": {
+        "$ref": "#/$defs/ResourceVersion"
+      }
+    },
+    "next_page_token": {
+      "type": "string",
+      "description": "Opaque; empty or missing on the last page."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ResourceVersion": {
+      "title": "ResourceVersion",
+      "type": "object",
+      "required": [
+        "version",
+        "operation",
+        "changed_at"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "metadata.version written by this change."
+        },
+        "operation": {
+          "$ref": "#/$defs/ResourceVersionOperation"
+        },
+        "changed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "changed_by": {
+          "type": "string",
+          "description": "Principal id of who changed it (missing for system changes)."
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "Digest of the document of this version (same form as the approval target digest)."
+        },
+        "phase": {
+          "type": "string",
+          "description": "status.phase this version had when written (InReview, Published, Rejected ...), when the kind has one."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResourceVersionOperation": {
+      "title": "ResourceVersionOperation",
+      "type": "string",
+      "enum": [
+        "apply",
+        "delete"
+      ],
+      "description": "apply = this version was written (create or update); delete = the resource was removed at this version."
+    }
+  }
+}

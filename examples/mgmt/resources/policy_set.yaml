@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Example PolicySet resource combining policies with a profile chain.
+
+apiVersion: kr.ztop/v1
+kind: PolicySet
+metadata:
+  tenant_id: default
+  name: ps-main
+spec:
+  policies: [web-portal-grade]
+  profile_chain: [common, n2sf, org-1]
+  combining: deny-overrides

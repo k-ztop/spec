@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/access_action.v1.schema.json",
+  "title": "AccessAction",
+  "description": "AuthZEN 1.0 Action. name comes from the action catalog (read, write, delete, execute, connect, download, upload, print ...).",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "AuthZEN action properties. K-ZTOP standard keys are not defined yet (TTA-3 open item)."
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

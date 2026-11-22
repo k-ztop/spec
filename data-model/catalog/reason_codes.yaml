@@ -1,0 +1,173 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of reason codes explaining decisions, risk scores and attribute lookups.
+
+# Reason codes (TTA-3 5.4). UPPER_SNAKE, no area prefix. The console adds texts per language.
+catalog: reason_codes
+description:
+  ko: 결정·위험점수·속성 조회의 근거 코드
+  en: Reason codes for decisions, risk scores and attribute lookups
+entries:
+  - code: ALLOW_POLICY
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: 정책에 따라 허용, en: Permitted by policy}
+  - code: DENY_GRADE
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: N2SF 등급 조건 불충족으로 거부, en: Denied by N2SF grade rule}
+  - code: DENY_RISK
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: 위험점수 임계치 초과로 거부, en: Denied because the risk score is over the threshold}
+  - code: STEP_UP_REQUIRED
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: 추가 인증 필요 (decision=false + step_up 의무), en: Step-up authentication required (decision=false + step_up obligation)}
+  - code: DENY_NO_POLICY
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: 적용할 정책 없음, en: No applicable policy}
+  - code: DENY_PDP_UNAVAILABLE
+    status: draft
+    source: TTA-3 5.4
+    description: {ko: PDP 통신 단절 시 집행 정책 deny 적용, en: PDP unreachable; failsafe deny applied}
+  - code: NEW_DEVICE
+    status: draft
+    source: TTA-2 example (risk reason)
+    description: {ko: 처음 보는 기기 (위험점수 근거), en: New device (risk reason)}
+  - code: NO_SOURCE
+    status: draft
+    source: TTA-2 5.4 (F2 missing reason)
+    description: {ko: 속성을 줄 소스가 없음, en: No source provides the attribute}
+  - code: AMBIGUOUS_ALIAS
+    status: draft
+    source: DS-3 2.4 (F2 missing reason)
+    description: {ko: "별칭이 서로 다른 두 엔터티에 붙어 있어(연결 충돌) 그 별칭으로는 찾지 않음", en: "The alias belongs to two different entities (link conflict), so it is not resolved"}
+  - code: EXPIRED
+    status: draft
+    source: KF-PIP-13 (F2 missing reason)
+    description: {ko: 속성 값의 유효 기간(위험점수 ttl·속성 TTL)이 지나 쓰지 않음, en: The attribute value is past its validity (risk score ttl or attribute TTL) and is not served}
+  - code: DENY_LOA
+    status: draft
+    source: MS-39
+    description: {ko: 테넌트 수용 최소 보증 수준(min_loa) 미달로 거부, en: Denied by tenant admission because the LoA is below min_loa}
+  - code: DENY_GROUP
+    status: draft
+    source: MS-39
+    description: {ko: 테넌트 수용 허용 그룹(allowed_groups)에 없어 거부, en: Denied by tenant admission because the user is in no allowed group}
+  - code: DENY_EXPIRED
+    status: draft
+    source: MS-39
+    description: {ko: 테넌트 수용 기한(valid_until)이 지나 거부, en: Denied by tenant admission because valid_until has passed}
+  - code: DENY_TIME
+    status: draft
+    source: G-SM-1 (samples - PAM business hours)
+    description: {ko: 허용 시간대(업무 시간 등) 밖이라 거부, en: Denied outside the allowed time window (business hours etc.)}
+  - code: DENY_URL_CATEGORY
+    status: draft
+    source: G-SM-1 (samples - RBI page navigation)
+    description: {ko: 이동하려는 주소의 분류(URL 분류)가 막혀 있어 거부, en: Denied because the URL category of the target is blocked}
+  - code: ALLOW_RESTRICTED
+    status: draft
+    source: KR-35 (matrix restricted, NIST SP 1800-35 C-6·H-6)
+    description: {ko: 기기·네트워크 조건은 못 맞췄지만 셀의 제한 접근으로 의무(내려받기 차단 등)와 함께 허용, en: The device or network condition is not met; permitted with the cell's restricted-access obligations (e.g. download block)}
+  - code: ALLOW_FAILSAFE
+    status: draft
+    source: KR-9 (PEP Agent failsafe allow, basic design 4.7)
+    description: {ko: PDP 통신 단절 시 집행 정책 allow 적용 (C·S 등급 자원에는 쓰지 않음), en: PDP unreachable; failsafe allow applied (never for C and S resources)}
+  - code: DENY_BLOCKED
+    status: draft
+    source: KR-11 (PEP Agent, F5 block_subject / quarantine_device)
+    description: {ko: F5 명령으로 차단된 주체·기기라 PEP가 거부, en: Denied by the PEP because the subject or device is blocked by an F5 command}
+  - code: DENY_OBLIGATION_UNSUPPORTED
+    status: draft
+    source: KR-27 (PEP SDK Enforcer, RT-29)
+    description: {ko: 허가에 붙은 의무를 PEP가 수행하지 못해(처리기 없음·실패) PEP가 거부, en: Denied by the PEP because it could not carry out an obligation of the permit (no handler or the handler failed)}
+  - code: DENY_CELL
+    status: draft
+    source: D127 (policy matrix cell deny)
+    description: {ko: 정책 매트릭스에서 이 주체 유형은 이 등급에 접근할 수 없어 거부, en: Denied because the policy matrix gives this subject class no access at this level}
+  - code: DENY_DEVICE
+    status: draft
+    source: D127 (M-4, matrix device)
+    description: {ko: 기기 조건(등록·관리·준수) 미충족으로 거부. 추가 인증으로 풀리지 않음, en: Denied because the device condition is not met; step-up does not lift it}
+  - code: DEVICE_NOT_MANAGED
+    status: draft
+    source: D175 (RADIUS Calling-Station-Id)
+    description: {ko: "PEP가 본 기기 MAC이 관리 기기 목록(device.posture mac_addresses)에 없거나 두 기기에 있어 기기를 알 수 없음 (DENY_DEVICE와 함께)", en: "The device MAC the PEP saw is not among the managed devices or is on two of them, so the device is unknown (with DENY_DEVICE)"}
+  - code: DEVICE_ID_WEAK
+    status: draft
+    source: D175 (RADIUS Calling-Station-Id)
+    description: {ko: "MAC으로만 식별한 기기라 신뢰도가 낮아 C 자원의 기기 조건을 채우지 못함 (DENY_DEVICE와 함께)", en: "The device is identified by its MAC only; low assurance does not meet the device condition of a C resource (with DENY_DEVICE)"}
+  - code: DENY_NO_MODEL
+    status: draft
+    source: (안) fail-closed (PDP, 정책 모델 v0.2 6.2)
+    description: {ko: 번들에 정책 모델도 그 등급의 등급 규칙도 없어 C·S 자원을 거부(판단 근거 없음 = 닫힘), en: Denied because the bundle has no policy model and no grade rule for this C or S resource (fail closed)}
+  - code: DENY_NETWORK
+    status: draft
+    source: D127 (matrix network)
+    description: {ko: 허용된 네트워크 구역·원격 접속 조건 밖이라 거부, en: Denied because the request comes from outside the allowed network zones}
+  - code: DENY_CONCURRENCY
+    status: draft
+    source: D127 (matrix max_sessions)
+    description: {ko: 동시 세션 수 제한을 넘어 거부, en: Denied because the subject has too many concurrent sessions}
+  - code: APPROVAL_REQUIRED
+    status: draft
+    source: D127 (M-3, pending result)
+    description: {ko: 승인을 받은 뒤 다시 평가해야 함 (완료 전 불허), en: Approval is needed; ask again after it is granted (not allowed until then)}
+  - code: TRUST_EXCEPTION
+    status: draft
+    source: KR-16 (KF-PDP-10, TrustException skip_steps)
+    description: {ko: 승인·게시된 신뢰도 예외로 위험·기기 단계를 건너뛰고 허용 (등급 단계는 건너뛰지 않음), en: Permitted with a published trust exception that waived the risk or device step (never the grade step)}
+  - code: EVAL_ATTRIBUTE_MISSING
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny)
+    description: {ko: 판단에 필요한 속성을 알 수 없어(값 없음·PIP 연결 안 됨) 거부, en: Denied because an attribute the decision needs is unknown (no value or the PIP is unreachable)}
+  - code: EVAL_ATTRIBUTE_EXPIRED
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny)
+    description: {ko: 판단에 필요한 속성의 유효 기간이 지나 거부, en: Denied because an attribute the decision needs is past its validity}
+  - code: EVAL_POLICY_ERROR
+    status: draft
+    source: policy model v0.2 4.2 (evaluation error = deny, XACML Indeterminate)
+    description: {ko: 정책 평가 오류(실행 오류·판단 계약 위반)로 거부, en: Denied because a policy could not be evaluated (runtime error or decision contract violation)}
+  - code: DENY_TOKEN_INVALID
+    status: draft
+    source: RT-25 (subject.properties.id_token)
+    description: {ko: "PEP가 보낸 주체 토큰이 신뢰하는 발급자의 것으로 확인되지 않아(서명·발급자·대상·기간·sub 불일치) 거부", en: "Denied because the subject token from the PEP does not verify against a trusted issuer (signature, issuer, audience, time or sub)"}
+  - code: STALE
+    status: draft
+    source: RFC 0001 3.6 (context missing reason)
+    description: {ko: "관측이 정책이 허용하는 나이(max_age)보다 오래됨", en: "The observation is older than the policy allows (max_age)"}
+  - code: UNKNOWN_ATTRIBUTE
+    status: draft
+    source: RFC 0001 3.6 (context missing reason)
+    description: {ko: "카탈로그에 없는 속성", en: "The attribute is not in the catalog"}
+  - code: QUALITY_INSUFFICIENT
+    status: draft
+    source: RFC 0001 3.6 (context missing reason)
+    description: {ko: "값의 품질이 정책이 요구하는 수준보다 낮음", en: "The value's quality is below what the policy requires"}
+  - code: VALUE_CONFLICT
+    status: draft
+    source: RFC 0001 3.6 (context missing reason)
+    description: {ko: "같은 시각의 서로 다른 값이 충돌해 고를 수 없음", en: "Different values for the same time conflict and none can be chosen"}
+  - code: RETRACTED
+    status: draft
+    source: RFC 0001 3.4 (receipt reason_code, PCH-T12)
+    description: {ko: "같은 출처의 값이 철회된 시각 이전의 관측이라 반영하지 않음(삭제된 값이 되살아나지 않음)", en: "Not applied: observed before the source's value was retracted (a removed value does not come back)"}
+  - code: SOURCE_UNAVAILABLE
+    status: draft
+    source: RFC 0001 3.6 (context missing reason)
+    description: {ko: "값을 줄 정보원이 지금 응답하지 않음", en: "The source of the value is unavailable"}
+  - code: POLICY_CONTEXT_INCOMPLETE
+    status: draft
+    source: RFC 0001 3.14 (strict profile)
+    description: {ko: "판단에 필요한 정보의 출처·품질 근거가 모자라 거부", en: "Denied because the context lacks source or quality evidence the decision needs"}
+  - code: EGRESS_BLOCKED
+    status: draft
+    source: RP-05 (D181)
+    description: {ko: "격리 브라우저의 바깥 연결이 egress 규칙으로 막힘(내부 대역·메타데이터·루프백 주소로 풀리거나 허용 밖 포트, 예외 목록 밖)", en: "A remote browser connection was refused by the egress rules (it resolved to an internal, metadata or loopback address, or used a port that is not allowed, outside the exception list)"}

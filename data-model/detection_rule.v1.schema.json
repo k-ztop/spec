@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/detection_rule.v1.schema.json",
+  "title": "DetectionRule",
+  "description": "Detection rule (D128): events within a time condition -> an incident or a risk change. Extends RiskRule. [draft]",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "const": "kr.ztop/v1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "DetectionRule"
+    },
+    "metadata": {
+      "$ref": "object_meta.v1.schema.json"
+    },
+    "spec": {
+      "$ref": "#/$defs/DetectionRuleSpec"
+    },
+    "status": {
+      "$ref": "resource_status.v1.schema.json"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "$defs": {
+    "DetectionRuleSpec": {
+      "title": "DetectionRuleSpec",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "localized_text.v1.schema.json"
+        },
+        "standard_id": {
+          "type": "string",
+          "pattern": "^RR-[0-9]+[a-z]?$",
+          "description": "Default rule it implements (RR-3, RR-4, RR-6a ...)."
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventPattern"
+          },
+          "minItems": 1,
+          "description": "Events that count (any of them)."
+        },
+        "group_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Event fields that key the counter, e.g. data.actor.id, data.request.context.ip."
+        },
+        "window": {
+          "$ref": "#/$defs/TimeCondition"
+        },
+        "result": {
+          "$ref": "#/$defs/DetectionResult"
+        },
+        "mode": {
+          "$ref": "#/$defs/RuleMode"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "events",
+        "window",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "EventPattern": {
+      "title": "EventPattern",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^kr\\.ztop\\.[a-z_]+\\.v[0-9]+$",
+          "description": "CloudEvents type."
+        },
+        "match": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "existingJavaType": "java.util.Map<String, String>",
+          "description": "Event field path -> value (all must match), e.g. data.event_type: credential-change."
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "TimeCondition": {
+      "title": "TimeCondition",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/TimeConditionKind"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "count: events needed (1 = every event)."
+        },
+        "within": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "count: window in seconds (by event time)."
+        },
+        "late_tolerance": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Events this many seconds late are still counted (default 300)."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "DetectionResult": {
+      "title": "DetectionResult",
+      "type": "object",
+      "description": "At least incident or risk_delta. [draft]",
+      "properties": {
+        "incident": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "description": "Incident name response rules react to."
+        },
+        "severity": {
+          "$ref": "../events/severity.v1.schema.json"
+        },
+        "risk_delta": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100,
+          "description": "Change of the subject risk score."
+        },
+        "risk_ttl": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds the risk change lasts."
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuleMode": {
+      "title": "RuleMode",
+      "type": "string",
+      "enum": [
+        "enforce",
+        "monitor"
+      ],
+      "description": "monitor records what would happen and runs nothing. [draft]"
+    },
+    "TimeConditionKind": {
+      "title": "TimeConditionKind",
+      "type": "string",
+      "enum": [
+        "count",
+        "sustained",
+        "sequence",
+        "velocity",
+        "hours",
+        "rate"
+      ],
+      "description": "0.9 implements count (count >= N within T); the others are 1.0. [draft]"
+    }
+  }
+}

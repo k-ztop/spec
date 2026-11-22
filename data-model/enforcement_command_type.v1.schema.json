@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/enforcement_command_type.v1.schema.json",
+  "title": "EnforcementCommandType",
+  "description": "Command types sent to a PEP (F5 Command.type, ResponseAction.action, D45). reevaluate drops the PEP's cached decisions of a session, user or device and keeps the session (the next request is decided again, e.g. after a CAEP credential-change); revoke_session ends the session (cached decisions dropped and further requests of that session denied). release_control ends one control (the command's control_id; in an ActionRequest, effect.control_id) and keeps the others (RFC 0001 3.8). [draft]",
+  "type": "string",
+  "enum": [
+    "revoke_session",
+    "reevaluate",
+    "block_subject",
+    "quarantine_device",
+    "restrict",
+    "release_control"
+  ]
+}

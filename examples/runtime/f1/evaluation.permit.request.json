@@ -1,0 +1,32 @@
+{
+  "subject": {
+    "type": "user",
+    "id": "u-1024",
+    "properties": {
+      "issuer": "https://auth.ztop.example.org/realms/ztop",
+      "acr": "loa3",
+      "amr": [
+        "hwk"
+      ],
+      "groups": [
+        "dev"
+      ]
+    }
+  },
+  "resource": {
+    "type": "web_page",
+    "id": "/demo/secret",
+    "properties": {
+      "n2sf_grade": "C"
+    }
+  },
+  "action": {
+    "name": "read"
+  },
+  "context": {
+    "time": "2026-10-15T09:00:00Z",
+    "network_zone": "internal",
+    "pep_id": "pep-web-01",
+    "session_id": "s-9f2"
+  }
+}

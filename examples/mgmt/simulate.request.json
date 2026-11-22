@@ -1,0 +1,40 @@
+{
+  "policy_set": "ps-main",
+  "version": 7,
+  "requests": [
+    {
+      "subject": {
+        "type": "user",
+        "id": "u-1024",
+        "properties": {
+          "issuer": "https://auth.ztop.example.org/realms/ztop",
+          "acr": "loa2",
+          "amr": [
+            "pwd",
+            "otp"
+          ],
+          "groups": [
+            "dev"
+          ],
+          "device_id": "d-77"
+        }
+      },
+      "resource": {
+        "type": "web_page",
+        "id": "/demo/secret",
+        "properties": {
+          "n2sf_grade": "C"
+        }
+      },
+      "action": {
+        "name": "read"
+      },
+      "context": {
+        "time": "2026-10-15T09:00:00Z",
+        "network_zone": "internal",
+        "pep_id": "pep-web-01",
+        "session_id": "s-9f2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/events/rules.v1.schema.json",
+  "title": "CloudEventRules",
+  "description": "Validation-only rules for the envelope (TTA-4 5.3): required extensions per event type and dataschema matching type. Not used for code generation.",
+  "allOf": [
+    {
+      "$ref": "envelope.v1.schema.json"
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.decision.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "decisionid",
+          "policyrev"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.enforcement.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "pepid"
+        ],
+        "if": {
+          "properties": {
+            "data": {
+              "required": [
+                "command"
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        },
+        "else": {
+          "required": [
+            "decisionid"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.violation.v1"
+          },
+          "data": {
+            "properties": {
+              "rule": {
+                "pattern": "^M-"
+              }
+            },
+            "required": [
+              "rule"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "data"
+        ]
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "kr.ztop.violation.v1"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "required": [
+            "decisionid"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.sync.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "pepid"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.decision.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/decision.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.enforcement.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/enforcement.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.violation.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/violation.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.authn.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/authn.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.signal.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/signal.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.change.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/change.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.sync.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/sync.v1.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "kr.ztop.context.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataschema": {
+            "const": "https://github.com/k-ztop/spec/blob/main/events/context.v1.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

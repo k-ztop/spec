@@ -1,0 +1,37 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a0-7c1e-7b2a-9c3d-4e5f60718305",
+  "source": "/ztop/default/pep-agent/agent-01",
+  "type": "kr.ztop.violation.v1",
+  "time": "2026-10-16T09:00:00.012Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/k-ztop/spec/blob/main/events/violation.v1.schema.json",
+  "tenantid": "default",
+  "sequence": "00000000000000000992",
+  "decisionid": "0192f3a1-7c2e-7d4b-9a11-3c5e7f901234",
+  "pepid": "pep-web-01",
+  "sessionid": "s-9f2",
+  "data": {
+    "tenant_id": "default",
+    "actor": {
+      "type": "user",
+      "id": "u-1024"
+    },
+    "target": {
+      "type": "web_page",
+      "id": "/demo/secret"
+    },
+    "action": "read",
+    "outcome": "deny",
+    "severity": "high",
+    "reason_codes": [
+      "DENY_GRADE"
+    ],
+    "n2sf_grade": "C",
+    "rule": "n2sf.c_grade_requires_loa3",
+    "evidence": {
+      "attempts": 3,
+      "window_seconds": 60
+    }
+  }
+}

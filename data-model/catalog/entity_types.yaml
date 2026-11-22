@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Catalog of entity types for subjects, resources, principals and sessions.
+
+# Entity types (TTA-3 5.3, 5.9). Subject types and resource types.
+catalog: entity_types
+entries:
+  - {code: user, status: draft, source: TTA-3 5.3, kind: subject, description: {ko: 사용자, en: User}}
+  - {code: service, status: draft, source: TTA-3 5.3, kind: subject, description: {ko: 서비스, en: Service}}
+  - {code: device, status: draft, source: TTA-3 5.3, kind: subject, description: {ko: 기기, en: Device}}
+  - {code: workload, status: draft, source: TTA-3 5.3, kind: subject, description: {ko: 워크로드, en: Workload}}
+  - {code: group, status: draft, source: TTA-3 5.9, kind: principal, description: {ko: 그룹 (테넌트 할당), en: Group (tenant assignment)}}
+  - {code: web_page, status: draft, source: TTA-3 5.3, kind: resource, description: {ko: 웹 페이지, en: Web page}}
+  - {code: file, status: draft, source: TTA-3 5.3, kind: resource, description: {ko: 파일, en: File}}
+  - {code: server, status: draft, source: TTA-3 5.3, kind: resource, description: {ko: 서버, en: Server}}
+  - {code: database, status: draft, source: TTA-3 5.3, kind: resource, description: {ko: 데이터베이스, en: Database}}
+  - {code: session, status: draft, source: F5 revoke_session target, kind: session, description: {ko: 사용자 세션, en: User session}}

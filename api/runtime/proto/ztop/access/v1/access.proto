@@ -1,0 +1,131 @@
+// SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+// Created: 2026-10-17
+// Purpose: Protobuf and gRPC profile of the access evaluation service served by the PDP.
+
+// K-ZTOP F1 Evaluate — gRPC profile of OpenID AuthZEN Authorization API 1.0. [draft]
+//
+// The REST binding (POST /access/v1/evaluation, /access/v1/evaluations) is normative and is
+// described in api/runtime/access.openapi.yaml. This profile carries the same information model:
+// subject, resource, action and context, with properties as free-form JSON objects.
+// Field names are snake_case (D35). A conditional result (step-up etc.) is decision=false plus
+// obligations.
+syntax = "proto3";
+
+package ztop.access.v1;
+
+import "google/protobuf/struct.proto";
+
+option go_package = "github.com/k-ztop/spec/gen/go/ztop/access/v1;accessv1";
+option java_multiple_files = true;
+option java_outer_classname = "AccessProto";
+option java_package = "kr.ztop.spec.access.v1";
+
+// AccessService is served by the PDP and called by PEPs.
+service AccessService {
+  // Evaluate decides one access request (AuthZEN section 6).
+  rpc Evaluate(EvaluateRequest) returns (EvaluateResponse);
+  // Evaluations decides several requests in one call (AuthZEN section 7).
+  rpc Evaluations(EvaluationsRequest) returns (EvaluationsResponse);
+}
+
+// Subject of an access request. For people and services id is the IdP "sub" and
+// properties.issuer names the issuer (data-model/access_subject.v1.schema.json).
+message Subject {
+  string type = 1;
+  string id = 2;
+  google.protobuf.Struct properties = 3;
+}
+
+// Resource of an access request (data-model/access_resource.v1.schema.json).
+message Resource {
+  string type = 1;
+  string id = 2;
+  google.protobuf.Struct properties = 3;
+}
+
+// Action of an access request (data-model/access_action.v1.schema.json).
+message Action {
+  string name = 1;
+  google.protobuf.Struct properties = 2;
+}
+
+// EvaluateRequest is one access evaluation (data-model/access_evaluation_request.v1.schema.json).
+message EvaluateRequest {
+  Subject subject = 1;
+  Resource resource = 2;
+  Action action = 3;
+  // K-ZTOP context: time, network_zone, ip, geo, pep_id, session_id, risk.
+  google.protobuf.Struct context = 4;
+}
+
+// Obligation the PEP must carry out (data-model/obligation.v1.schema.json).
+message Obligation {
+  string type = 1;
+  google.protobuf.Struct params = 2;
+}
+
+// DecisionContext carries the K-ZTOP decision extension (data-model/decision.v1.schema.json).
+message DecisionContext {
+  string decision_id = 1;
+  repeated string reason_codes = 2;
+  repeated Obligation obligations = 3;
+  string policy_revision = 4;
+  // Seconds the PEP may cache the decision. 0 for deny and step-up.
+  int32 ttl = 5;
+  // Decision token (JWT, D21). Present on permit.
+  string decision_token = 6;
+  // Other context members not defined by K-ZTOP.
+  google.protobuf.Struct extra = 7;
+  // Four-state outcome (D127): permit, permit_conditional, pending, deny, error. [draft]
+  string result = 8;
+  // PCH snapshot and context revisions the decision read (RFC 0001 3.14). [draft]
+  string context_snapshot_id = 9;
+  repeated ContextRevision context_revisions = 10;
+}
+
+// ContextRevision is an entity and its context revision (decision.v1 ContextRevision).
+message ContextRevision {
+  string entity_type = 1;
+  string entity_id = 2;
+  int64 revision = 3;
+}
+
+// EvaluateResponse is the AuthZEN Decision.
+message EvaluateResponse {
+  bool decision = 1;
+  DecisionContext context = 2;
+}
+
+// EvaluationsSemantic selects AuthZEN boxcar semantics.
+enum EvaluationsSemantic {
+  EVALUATIONS_SEMANTIC_UNSPECIFIED = 0; // same as EXECUTE_ALL
+  EVALUATIONS_SEMANTIC_EXECUTE_ALL = 1;
+  EVALUATIONS_SEMANTIC_DENY_ON_FIRST_DENY = 2;
+  EVALUATIONS_SEMANTIC_PERMIT_ON_FIRST_PERMIT = 3;
+}
+
+// EvaluationItem is one entry of an evaluations request; unset fields take the defaults.
+message EvaluationItem {
+  Subject subject = 1;
+  Resource resource = 2;
+  Action action = 3;
+  google.protobuf.Struct context = 4;
+}
+
+// EvaluationsRequest is the AuthZEN Access Evaluations request.
+message EvaluationsRequest {
+  Subject subject = 1;
+  Resource resource = 2;
+  Action action = 3;
+  google.protobuf.Struct context = 4;
+  repeated EvaluationItem evaluations = 5;
+  EvaluationsSemantic evaluations_semantic = 6;
+}
+
+// EvaluationsResponse returns decisions in request order.
+message EvaluationsResponse {
+  repeated EvaluateResponse evaluations = 1;
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/k-ztop/spec/blob/main/data-model/bundle_content.v1.schema.json",
+  "title": "BundleContent",
+  "description": "Body of a tenant bundle (D127: one bundle per tenant with several models, sites and policy sets; the PDP picks per request). Canonical JSON, signed as Bundle. The revision is <tenant>:tenant@<n> (policy set name 'tenant' is reserved). Until the management server builds tenant bundles, a bundle may still hold one policy_set (legacy form). The response engine reads detection_rules, response_rules and playbooks from the same bundle. [draft]",
+  "type": "object",
+  "properties": {
+    "policy_sets": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "policy_set.v1.schema.json#/$defs/PolicySetSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "PolicySet.spec by name."
+    },
+    "policies": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/BundlePolicy"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Policies used by any policy set."
+    },
+    "models": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "policy_model.v1.schema.json#/$defs/PolicyModelSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Published PolicyModel editions by name (the edition each site and the default site use)."
+    },
+    "sites": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "site.v1.schema.json#/$defs/SiteSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Site.spec by name; exactly one has default true."
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "resource.v1.schema.json#/$defs/ResourceSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Resource.spec by name, for site_ref and level lookups."
+    },
+    "loa_mappings": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "loa_mapping.v1.schema.json#/$defs/LoaMappingSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "KR-15."
+    },
+    "trust_exceptions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "trust_exception.v1.schema.json#/$defs/TrustExceptionSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Published only (KR-16)."
+    },
+    "detection_rules": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "detection_rule.v1.schema.json#/$defs/DetectionRuleSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Enabled rules."
+    },
+    "response_rules": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "response_rule.v1.schema.json#/$defs/ResponseRuleSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Enabled rules."
+    },
+    "playbooks": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([a-z0-9._-]{0,251}[a-z0-9])?$"
+      },
+      "additionalProperties": {
+        "$ref": "playbook.v1.schema.json#/$defs/PlaybookSpec"
+      },
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Playbooks the response rules name."
+    },
+    "policy_set": {
+      "$ref": "policy_set.v1.schema.json#/$defs/PolicySetSpec",
+      "description": "Legacy single policy set (before SP-A)."
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": true,
+      "existingJavaType": "java.util.Map<String, Object>",
+      "description": "Legacy Profile.spec by name (KR-2); converted to matrix cells while both exist."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "BundlePolicy": {
+      "title": "BundlePolicy",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec": {
+          "$ref": "policy.v1.schema.json#/$defs/PolicySpec"
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

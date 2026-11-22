@@ -1,0 +1,5 @@
+{
+  "policy_decision_point": "https://default.ztop.example.org",
+  "access_evaluation_endpoint": "https://default.ztop.example.org/access/v1/evaluation",
+  "access_evaluations_endpoint": "https://default.ztop.example.org/access/v1/evaluations"
+}
