@@ -4,15 +4,15 @@
 |---|---|
 | type | `https://github.com/k-ztop/spec/blob/main/problems/unsupported_function.md` |
 | HTTP | 501 |
-| 상태 / Status | 초안 (안) / draft |
+| 상태 / Status | 초안 / draft |
 
 ## 한국어
 
-**지원하지 않는 함수** — 호환 어댑터가 알지 못하는 함수입니다 (D59).
+**지원하지 않는 함수** - 호환 어댑터가 알지 못하는 함수입니다.
 
 ## English
 
-**Unsupported function** — A compatibility adapter does not know this function (D59).
+**Unsupported function** - A compatibility adapter does not know this function.
 
 ## Example
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/apply_response.v1.schema.json",
   "title": "ApplyResponse",
-  "description": "M3 Apply response (basic design 3.0). A change that needs approval returns phase InReview and approval_request.",
+  "description": "M3 Apply response. A change that needs approval returns phase InReview and approval_request.",
   "type": "object",
   "properties": {
     "results": {

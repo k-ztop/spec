@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of CAEP event types received by the signal service.
 
-# CAEP 1.0 event types received by F4 (TTA-2 5.6).
+# CAEP 1.0 event types received by F4.
 catalog: caep_events
 entries:
   - code: https://schemas.openid.net/secevent/caep/event-type/session-revoked

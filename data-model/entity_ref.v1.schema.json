@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/entity_ref.v1.schema.json",
   "title": "EntityRef",
-  "description": "Entity identifier as a {type, id} pair (AuthZEN form). TTA-3 5.1.",
+  "description": "Entity identifier as a {type, id} pair (AuthZEN form)..",
   "type": "object",
   "properties": {
     "type": {
@@ -12,7 +12,7 @@
     },
     "id": {
       "type": "string",
-      "description": "Identifier in the source system, kept as a string. For people and services stored in K-ZTOP this is the principal ID (TTA-3 5.1).",
+      "description": "Identifier in the source system, kept as a string. For people and services stored in K-ZTOP this is the principal ID.",
       "minLength": 1
     }
   },

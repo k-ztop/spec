@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/events/context.v1.schema.json",
   "title": "ContextEventData",
-  "description": "kr.ztop.context.v1 - a committed change of an entity's policy context (RFC 0001 3.7, D145): new observation, expiry, retraction or catalog change. actor is the component that committed it (workload ztop-pip), action is context_changed. Values are left out (read a snapshot); consumers dedupe and keep a durable cursor. OCSF: Entity Management (3004). [draft]",
+  "description": "kr.ztop.context.v1 - a committed change of an entity's policy context: new observation, expiry, retraction or catalog change. actor is the component that committed it (workload ztop-pip), action is context_changed. Values are left out (read a snapshot); consumers dedupe and keep a durable cursor. OCSF: Entity Management (3004). [draft]",
   "type": "object",
   "properties": {
     "tenant_id": {
@@ -51,7 +51,7 @@
     },
     "context_revision": {
       "type": "integer",
-      "description": "Entity revision after the change. Per-entity order; the envelope sequence keeps its D60 meaning (per publishing instance).",
+      "description": "Entity revision after the change. Per-entity order; the envelope sequence keeps its meaning (per publishing instance).",
       "minimum": 0
     },
     "cause": {

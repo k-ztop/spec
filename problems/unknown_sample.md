@@ -4,7 +4,7 @@
 |---|---|
 | type | `https://github.com/k-ztop/spec/blob/main/problems/unknown_sample.md` |
 | HTTP | 422 |
-| 상태 / Status | 초안 (안) / draft |
+| 상태 / Status | 초안 / draft |
 
 ## 한국어
 

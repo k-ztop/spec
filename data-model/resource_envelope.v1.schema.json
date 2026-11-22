@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/resource_envelope.v1.schema.json",
   "title": "ResourceEnvelope",
-  "description": "Any management resource in its envelope (D33). Used where several kinds travel together (M3 Apply, M5 Validate, M9 Export) on both /mgmt/v1 (ResourceKind) and /platform/v1 (PlatformResourceKind). Envelope keys follow the Kubernetes convention and are the only non-snake_case keys (TTA-2 5.8.1).",
+  "description": "Any management resource in its envelope. Used where several kinds travel together (M3 Apply, M5 Validate, M9 Export) on both /mgmt/v1 (ResourceKind) and /platform/v1 (PlatformResourceKind). Envelope keys follow the Kubernetes convention and are the only non-snake_case keys.",
   "type": "object",
   "properties": {
     "apiVersion": {

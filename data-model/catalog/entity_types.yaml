@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of entity types for subjects, resources, principals and sessions.
 
-# Entity types (TTA-3 5.3, 5.9). Subject types and resource types.
+# Entity types. Subject types and resource types.
 catalog: entity_types
 entries:
   - {code: user, status: draft, source: TTA-3 5.3, kind: subject, description: {ko: 사용자, en: User}}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/product_info.v1.schema.json",
   "title": "ProductInfo",
-  "description": "Product information for administrators (M-ADM-03, CM-04, S-16): versions help an attacker, so only administrators get it. [draft]",
+  "description": "Product information for administrators: versions help an attacker, so only administrators get it. [draft]",
   "type": "object",
   "required": [
     "product",

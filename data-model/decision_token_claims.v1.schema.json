@@ -2,12 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/decision_token_claims.v1.schema.json",
   "title": "DecisionTokenClaims",
-  "description": "Claims of the decision token (D21, TTA-2 5.3.4). Receivers must apply the full verification profile (TTA-2 5.3.5); a valid signature alone is not enough. [draft] claim set.",
+  "description": "Claims of the decision token. Receivers must apply the full verification profile; a valid signature alone is not enough. [draft] claim set.",
   "type": "object",
   "properties": {
     "iss": {
       "type": "string",
-      "description": "Tenant PDP: https://<tenant>.<server>/pdp (D34).",
+      "description": "Tenant PDP: https://<tenant>.<server>/pdp.",
       "format": "uri"
     },
     "sub": {
@@ -74,7 +74,7 @@
       "items": {
         "$ref": "obligation.v1.schema.json"
       },
-      "description": "The obligations of this decision with their params (e.g. mask fields, watermark text), signed with the decision so a PEP or application can carry them out without trusting an unsigned header (KR-24). Absent when the decision has none. [draft]"
+      "description": "The obligations of this decision with their params (e.g. mask fields, watermark text), signed with the decision so a PEP or application can carry them out without trusting an unsigned header. Absent when the decision has none. [draft]"
     },
     "iat": {
       "type": "integer",

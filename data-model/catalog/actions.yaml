@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of standard action names such as read, write and delete.
 
-# Action names (TTA-3 5.3). More may be added through the catalog.
+# Action names. More may be added through the catalog.
 catalog: actions
 entries:
   - {code: read, status: draft, source: TTA-3 5.3, description: {ko: 읽기, en: Read}}

@@ -4,15 +4,15 @@
 |---|---|
 | type | `https://github.com/k-ztop/spec/blob/main/problems/not_found.md` |
 | HTTP | 404 |
-| 상태 / Status | 초안 (안) / draft |
+| 상태 / Status | 초안 / draft |
 
 ## 한국어
 
-**대상 없음** — 요청한 리소스가 없습니다.
+**대상 없음** - 요청한 리소스가 없습니다.
 
 ## English
 
-**Not found** — The resource does not exist.
+**Not found** - The resource does not exist.
 
 ## Example
 

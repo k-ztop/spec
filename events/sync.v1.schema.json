@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/events/sync.v1.schema.json",
   "title": "SyncEventData",
-  "description": "kr.ztop.sync.v1 - PEP enrollment, state, bundle sync and disconnection (TTA-4 5.5.7). OCSF: Device Config State Change (5019). [draft] type fields.",
+  "description": "kr.ztop.sync.v1 - PEP enrollment, state, bundle sync and disconnection. OCSF: Device Config State Change (5019). [draft] type fields.",
   "type": "object",
   "properties": {
     "tenant_id": {

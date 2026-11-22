@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: OpenAPI definition of the access evaluation API, an AuthZEN 1.0 profile between PEP and PDP.
 
@@ -12,7 +12,7 @@ info:
   summary: PEP -> PDP access decisions, OpenID AuthZEN Authorization API 1.0 with K-ZTOP extensions.
   description: |
     F1 `Evaluate` follows OpenID AuthZEN Authorization API 1.0 (Final, 2026-01-11) and adds
-    K-ZTOP members only inside `properties` and `context` (TTA-2 5.3).
+    K-ZTOP members only inside `properties` and `context`.
 
     - A deny is `200` with `decision: false`. A conditional result (step-up etc.) is
       `decision: false` plus `context.obligations`.
@@ -22,15 +22,15 @@ info:
     - The PEP authenticates with its mTLS certificate (issued by F5 enrollment). `context.pep_id`
       must equal the identity derived from the verified certificate, otherwise 403.
     - Properties outside the sender's attribute contract are not used for N2SF C/S decisions.
-    - Decision tokens (D21) are verified with the tenant JWKS at `/.well-known/jwks.json` (D66)
-      using the full verification profile of TTA-2 5.3.5.
+    - Decision tokens are verified with the tenant JWKS at `/.well-known/jwks.json`
+      using the full verification profile.
     - gRPC profile: `ztop.access.v1.AccessService` (api/runtime/proto, draft).
   license:
     name: Apache-2.0
     identifier: Apache-2.0
 servers:
   - url: https://{tenant}.{server}
-    description: Tenant host (D34).
+    description: Tenant host.
     variables:
       tenant:
         default: default
@@ -195,13 +195,13 @@ paths:
     post:
       tags: [revocation]
       operationId: RevokeDecisionTokens
-      summary: Revoke decision tokens of a session, a subject or by jti (RT-02). [draft]
+      summary: Revoke decision tokens of a session, a subject or by jti. [draft]
       description: |
         Called by the component that ends a session or blocks a subject (management server
-        response action, runtime PA module, RP-01). The PDP finds the unexpired tokens it issued,
+        response action, runtime PA module). The PDP finds the unexpired tokens it issued,
         records their jti in `token_revocations` with a new `rev_gen` and stamps that generation
         on every later token, so a receiver holding an older revocation list re-evaluates
-        (verification profile, basic design 3.1). Errors are RFC 9457 problems.
+        (verification profile). Errors are RFC 9457 problems.
       security:
         - serviceMtls: []
       parameters:
@@ -236,7 +236,7 @@ paths:
     get:
       tags: [metadata]
       operationId: GetDecisionTokenKeys
-      summary: Tenant JWKS for decision token verification (D66).
+      summary: Tenant JWKS for decision token verification.
       description: |
         Public keys of the tenant PDP for decision tokens (RFC 7517 JWK Set). Only algorithms on the
         algorithm registry allow list; `none` and symmetric algorithms are refused.

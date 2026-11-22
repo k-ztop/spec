@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/bundle_content.v1.schema.json",
   "title": "BundleContent",
-  "description": "Body of a tenant bundle (D127: one bundle per tenant with several models, sites and policy sets; the PDP picks per request). Canonical JSON, signed as Bundle. The revision is <tenant>:tenant@<n> (policy set name 'tenant' is reserved). Until the management server builds tenant bundles, a bundle may still hold one policy_set (legacy form). The response engine reads detection_rules, response_rules and playbooks from the same bundle. [draft]",
+  "description": "Body of a tenant bundle (: one bundle per tenant with several models, sites and policy sets, the PDP picks per request). Canonical JSON, signed as Bundle. The revision is <tenant>:tenant@<n> (policy set name 'tenant' is reserved). Until the management server builds tenant bundles, a bundle may still hold one policy_set (legacy form). The response engine reads detection_rules, response_rules and playbooks from the same bundle. [draft]",
   "type": "object",
   "properties": {
     "policy_sets": {
@@ -69,7 +69,7 @@
         "$ref": "loa_mapping.v1.schema.json#/$defs/LoaMappingSpec"
       },
       "existingJavaType": "java.util.Map<String, Object>",
-      "description": "KR-15."
+      "description": "."
     },
     "trust_exceptions": {
       "type": "object",
@@ -80,7 +80,7 @@
         "$ref": "trust_exception.v1.schema.json#/$defs/TrustExceptionSpec"
       },
       "existingJavaType": "java.util.Map<String, Object>",
-      "description": "Published only (KR-16)."
+      "description": "Published only."
     },
     "detection_rules": {
       "type": "object",
@@ -123,7 +123,7 @@
       "type": "object",
       "additionalProperties": true,
       "existingJavaType": "java.util.Map<String, Object>",
-      "description": "Legacy Profile.spec by name (KR-2); converted to matrix cells while both exist."
+      "description": "Legacy Profile.spec by name; converted to matrix cells while both exist."
     }
   },
   "additionalProperties": false,

@@ -18,6 +18,15 @@ the management API, and the common event and audit schemas (draft v0.9).
 | `examples/` | 요청·응답·이벤트 예시 |
 | `gen/go/ztop/access` | 판단 gRPC의 Go 생성 코드 |
 
+## 문서 / Documents
+
+| 문서 | 내용 |
+|---|---|
+| [참조 아키텍처](docs/architecture.md) | 구성요소의 역할과 경계, 판단 흐름, 신뢰 경계, 1차년도 공개 범위 |
+| [공통 API 개요](docs/api-overview.md) | 판단 API(F1)와 정책 관리 API의 호출·요청·응답·오류 규칙 |
+| [공통 데이터 모델](docs/data-model.md) | 접근 요청·결정·의무, 정책·정책 세트·정책 모델, 코드 목록 |
+| [이벤트·감사 스키마](docs/event-schema.md) | CloudEvents 봉투, 이벤트 유형, 감사 공통 필드 |
+
 참조 구현은 [k-ztop/platform](https://github.com/k-ztop/platform)에 있습니다.
 
 ## 버전

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/resource_version_list.v1.schema.json",
   "title": "ResourceVersionList",
-  "description": "Answer of GET /mgmt/v1/{kind}/{id}/versions: the versions of one resource from its history (basic design 4.9 \"리소스 이력\"), newest first, without the documents. The console offers only versions that exist, e.g. the policy set versions of M6 Simulate (version) with when, by whom and in which phase each was written, instead of numbering 1..metadata.version blindly. A deleted resource keeps its history; the delete itself is a line with operation delete. [draft]",
+  "description": "Answer of GET /mgmt/v1/{kind}/{id}/versions: the versions of one resource from its history (\"리소스 이력\"), newest first, without the documents. The console offers only versions that exist, e.g. the policy set versions of M6 Simulate (version) with when, by whom and in which phase each was written, instead of numbering 1..metadata.version blindly. A deleted resource keeps its history; the delete itself is a line with operation delete. [draft]",
   "type": "object",
   "required": [
     "items"
@@ -54,7 +54,7 @@
         },
         "phase": {
           "type": "string",
-          "description": "status.phase this version had when written (InReview, Published, Rejected ...), when the kind has one."
+          "description": "status.phase this version had when written (InReview, Published, Rejected...), when the kind has one."
         }
       },
       "additionalProperties": false

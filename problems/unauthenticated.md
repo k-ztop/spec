@@ -4,15 +4,15 @@
 |---|---|
 | type | `https://github.com/k-ztop/spec/blob/main/problems/unauthenticated.md` |
 | HTTP | 401 |
-| 상태 / Status | 초안 (안) / draft |
+| 상태 / Status | 초안 / draft |
 
 ## 한국어
 
-**인증 필요** — 인증 정보가 없거나 만료됐습니다.
+**인증 필요** - 인증 정보가 없거나 만료됐습니다.
 
 ## English
 
-**Unauthenticated** — Credentials are missing or expired.
+**Unauthenticated** - Credentials are missing or expired.
 
 ## Example
 

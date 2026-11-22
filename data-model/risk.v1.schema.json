@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/risk.v1.schema.json",
   "title": "Risk",
-  "description": "Risk score (D57). 0..100, higher means riskier. Trust shown on screens and in KISA compatibility = 100 - score and is never stored (TTA-3 5.6).",
+  "description": "Risk score. 0..100, higher means riskier. Trust shown on screens and in KISA compatibility = 100 - score and is never stored.",
   "type": "object",
   "properties": {
     "score": {
@@ -40,14 +40,14 @@
     },
     "completeness": {
       "$ref": "observation.v1.schema.json#/$defs/QualityStatus",
-      "description": "Whether all inputs of the model were present. A missing input never gives a complete 0 (D140). [draft]"
+      "description": "Whether all inputs of the model were present. A missing input never gives a complete 0. [draft]"
     },
     "raw_score": {
       "type": [
         "number",
         "string"
       ],
-      "description": "The producer's own score or level before conversion by the Source's registered score model (score_model). The PCH sets it; score is then on the common scale (PCH-T18). [draft]"
+      "description": "The producer's own score or level before conversion by the Source's registered score model (score_model). The PCH sets it; score is then on the common scale. [draft]"
     },
     "score_model": {
       "type": "string",

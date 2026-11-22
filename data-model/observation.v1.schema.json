@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/observation.v1.schema.json",
   "title": "Observation",
-  "description": "One source's observation of one attribute of one entity (RFC 0001 3.4, D140). The same body goes to the PCH (POST /context/v1/observations) or, where a tenant opens it, to the PDP direct input (D134); both run the same checks and write the same store. Unknown core members are rejected; extensions only under registered reverse-DNS keys. Values the server sets (received_at, effective_expires_at, context_revision, digest) cannot be sent. value is checked again against the catalog value schema; strings are never turned into numbers. [draft]",
+  "description": "One source's observation of one attribute of one entity. The same body goes to the PCH (POST /context/v1/observations) or, where a tenant opens it, to the PDP direct input; both run the same checks and write the same store. Unknown core members are rejected; extensions only under registered reverse-DNS keys. Values the server sets (received_at, effective_expires_at, context_revision, digest) cannot be sent. value is checked again against the catalog value schema; strings are never turned into numbers. [draft]",
   "type": "object",
   "properties": {
     "schema_version": {
@@ -31,7 +31,7 @@
     },
     "attribute": {
       "type": "string",
-      "description": "Attribute name from the catalog (risk.score, device.posture ...). Not in the catalog: unknown_attribute.",
+      "description": "Attribute name from the catalog (risk.score, device.posture...). Not in the catalog: unknown_attribute.",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
     },
     "value": {
@@ -140,7 +140,7 @@
         },
         "schema_ref": {
           "type": "string",
-          "description": "Value schema used, kr.ztop.attribute.<name>.<version> (D136).",
+          "description": "Value schema used, kr.ztop.attribute.<name>.<version>.",
           "pattern": "^kr\\.ztop\\.attribute\\.[a-z][a-z0-9_]*\\.[0-9]+$"
         },
         "mapping_version": {
@@ -155,7 +155,7 @@
         },
         "evidence_refs": {
           "type": "array",
-          "description": "Producer references of the evidence (incident IDs ...); never raw log text.",
+          "description": "Producer references of the evidence (incident IDs...); never raw log text.",
           "items": {
             "type": "string",
             "minLength": 1,

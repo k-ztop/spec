@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/policy_model.v1.schema.json",
   "title": "PolicyModel",
-  "description": "Policy model (D127, D129): policy matrix (minimum access conditions) + allow policies (work permissions) + response rules, with an edition. The platform default models n2sf, nist and kzta are read-only; tenants copy, adjust, import and export models. A tenant or site may only make a model stricter (meta-policy); relaxing goes through an exception. [draft]",
+  "description": "Policy model: policy matrix (minimum access conditions) + allow policies (work permissions) + response rules, with an edition. The platform default models n2sf, nist and kzta are read-only; tenants copy, adjust, import and export models. A tenant or site may only make a model stricter (meta-policy); relaxing goes through an exception. [draft]",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -43,7 +43,7 @@
         "model_version": {
           "type": "integer",
           "minimum": 1,
-          "description": "Edition of the model. A published edition never changes; a change makes edition n+1 (D129)."
+          "description": "Edition of the model. A published edition never changes; a change makes edition n+1."
         },
         "base": {
           "$ref": "#/$defs/PolicyModelRef",
@@ -115,7 +115,7 @@
         "kzta",
         "custom"
       ],
-      "description": "Template family (D129): n2sf N2SF type, nist NIST type, kzta K-ZTA type, custom imported or other (finance, defense ...). [draft]"
+      "description": "Template family: n2sf N2SF type, nist NIST type, kzta K-ZTA type, custom imported or other (finance, defense...). [draft]"
     },
     "PolicyModelRef": {
       "title": "PolicyModelRef",
@@ -197,7 +197,7 @@
           "items": {
             "type": "string"
           },
-          "description": "AuthZEN subject.type values (user, service, workload ...)."
+          "description": "AuthZEN subject.type values (user, service, workload...)."
         },
         "groups": {
           "type": "array",
@@ -297,7 +297,7 @@
         "max_sessions": {
           "type": "integer",
           "minimum": 1,
-          "description": "Concurrent sessions of the subject; more = deny DENY_CONCURRENCY. Checked when the PIP gives session.active_count (KR-28 draft name)."
+          "description": "Concurrent sessions of the subject; more = deny DENY_CONCURRENCY. Checked when the PIP gives session.active_count (draft name)."
         },
         "failsafe": {
           "$ref": "pep.v1.schema.json#/$defs/FailsafeMode",
@@ -368,7 +368,7 @@
     "RestrictedAccess": {
       "title": "RestrictedAccess",
       "type": "object",
-      "description": "Restricted access instead of a deny (KR-35, NIST SP 1800-35 C-6 and H-6): when the device or network condition named in when is not met, an action listed in actions is still allowed with these obligations (result permit_conditional, reason ALLOW_RESTRICTED). Another action, a PEP that does not report every obligation type in its capabilities, and an unknown attribute keep the deny. A level for N2SF grade C may not fall back on the device (meta-policy); adding it to a cell relaxes the cell. [draft]",
+      "description": "Restricted access instead of a deny (NIST SP 1800-35 C-6 and H-6): when the device or network condition named in when is not met, an action listed in actions is still allowed with these obligations (result permit_conditional, reason ALLOW_RESTRICTED). Another action, a PEP that does not report every obligation type in its capabilities, and an unknown attribute keep the deny. A level for N2SF grade C may not fall back on the device (meta-policy); adding it to a cell relaxes the cell. [draft]",
       "properties": {
         "when": {
           "type": "array",
@@ -408,7 +408,7 @@
         "device",
         "network"
       ],
-      "description": "A mandatory condition restricted access can stand in for (KR-35). [draft]"
+      "description": "A mandatory condition restricted access can stand in for. [draft]"
     },
     "SessionLimits": {
       "title": "SessionLimits",
@@ -488,12 +488,12 @@
             "$ref": "#/$defs/WorkloadIdentity"
           },
           "minItems": 1,
-          "description": "Identity proofs that are all required (mtls, workload_token); the PEP passes the presented ones in subject.properties.identity_proofs (KR-28 draft name)."
+          "description": "Identity proofs that are all required (mtls, workload_token); the PEP passes the presented ones in subject.properties.identity_proofs (draft name)."
         },
         "token_ttl_max": {
           "type": "integer",
           "minimum": 0,
-          "description": "Longest credential lifetime accepted in seconds (subject.properties.token_ttl, KR-28 draft name)."
+          "description": "Longest credential lifetime accepted in seconds (subject.properties.token_ttl, draft name)."
         },
         "paths": {
           "type": "array",
@@ -579,7 +579,7 @@
         },
         "standard": {
           "type": "string",
-          "description": "N2SF, NIST SP 800-207, NIST SP 800-63-4, NIST SP 1800-35, KISA ZT 2.0 ..."
+          "description": "N2SF, NIST SP 800-207, NIST SP 800-63-4, NIST SP 1800-35, KISA ZT 2.0..."
         },
         "clause": {
           "type": "string",
@@ -617,7 +617,7 @@
         "managed",
         "compliant"
       ],
-      "description": "Lowest device state: not checked, registered, managed, compliant. Not met = deny DENY_DEVICE; step-up never lifts it (M-4). [draft]"
+      "description": "Lowest device state: not checked, registered, managed, compliant. Not met = deny DENY_DEVICE; step-up never lifts it. [draft]"
     },
     "RemoteAccess": {
       "title": "RemoteAccess",

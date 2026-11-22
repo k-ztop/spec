@@ -1,9 +1,9 @@
 # 오류 유형 / Problem types
 
-K-ZTOP이 정의한 REST API(F2·F3·F5·M1~M9·플랫폼)는 오류를 **RFC 9457 Problem Details**(`application/problem+json`)로 돌려줍니다 (D35).
-Errors of the K-ZTOP-defined REST APIs are RFC 9457 Problem Details (D35).
+K-ZTOP이 정의한 REST API(F2·F3·F5·M1~M9·플랫폼)는 오류를 **RFC 9457 Problem Details**(`application/problem+json`)로 돌려줍니다.
+Errors of the K-ZTOP-defined REST APIs are RFC 9457 Problem Details.
 
-- `type` = `https://github.com/k-ztop/spec/blob/main/problems/<code>.md` (D61 → SP-1). 누르면 이 저장소의 설명 문서가 열립니다. / Opening the URL shows the description in this repository.
+- `type` = `https://github.com/k-ztop/spec/blob/main/problems/<code>.md` (→). 누르면 이 저장소의 설명 문서가 열립니다. / Opening the URL shows the description in this repository.
 - F1 `Evaluate`(AuthZEN 구간)는 AuthZEN 1.0 오류 규칙을 따릅니다: 거부는 200 + `decision: false`, 오류는 400·401·403·500과 오류 문자열. / F1 follows AuthZEN error handling.
 - 목록(기계용): [codes.yaml](codes.yaml). 스키마: [../api/common/schemas/problem.v1.schema.json](../api/common/schemas/problem.v1.schema.json).
 

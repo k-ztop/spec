@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/events/common.v1.schema.json",
   "title": "EventCommon",
-  "description": "Common data fields of every K-ZTOP event (TTA-4 5.4). Each type schema repeats these properties so generated types stay flat; speccheck verifies they match.",
+  "description": "Common data fields of every K-ZTOP event. Each type schema repeats these properties so generated types stay flat; speccheck verifies they match.",
   "type": "object",
   "properties": {
     "tenant_id": {

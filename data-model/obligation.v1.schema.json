@@ -2,12 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/obligation.v1.schema.json",
   "title": "Obligation",
-  "description": "Obligation the PEP must carry out (TTA-3 5.4). type comes from data-model/catalog/obligation_types.yaml.",
+  "description": "Obligation the PEP must carry out. type comes from data-model/catalog/obligation_types.yaml.",
   "type": "object",
   "properties": {
     "type": {
       "type": "string",
-      "description": "step_up, session_ttl, mask, watermark, record, clipboard_block, download_block, upload_block, print_block ...",
+      "description": "step_up, session_ttl, mask, watermark, record, clipboard_block, download_block, upload_block, print_block...",
       "pattern": "^[a-z][a-z0-9_]*$"
     },
     "params": {

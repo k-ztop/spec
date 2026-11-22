@@ -4,15 +4,15 @@
 |---|---|
 | type | `https://github.com/k-ztop/spec/blob/main/problems/internal_error.md` |
 | HTTP | 500 |
-| 상태 / Status | 초안 (안) / draft |
+| 상태 / Status | 초안 / draft |
 
 ## 한국어
 
-**내부 오류** — 서버 내부 오류입니다. `request_id`로 로그를 찾을 수 있습니다.
+**내부 오류** - 서버 내부 오류입니다. `request_id`로 로그를 찾을 수 있습니다.
 
 ## English
 
-**Internal error** — Internal server error. Use `request_id` to find the logs.
+**Internal error** - Internal server error. Use `request_id` to find the logs.
 
 ## Example
 

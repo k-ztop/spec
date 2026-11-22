@@ -1,16 +1,16 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of standard attribute names with value types and schemas.
 
-# Standard attribute names (area.name, TTA-3 5.1). Values follow the schema named in value_schema.
+# Standard attribute names (area.name). Values follow the schema named in value_schema.
 catalog: attributes
 entries:
   - code: risk.score
     status: draft
-    source: TTA-3 5.6, D57
+    source:  
     entity_type: user
     value_type: object
     value_schema: data-model/risk.v1.schema.json
@@ -18,7 +18,7 @@ entries:
     description: {ko: "위험점수 (0~100, 높을수록 위험)", en: "Risk score (0..100, higher is riskier)"}
   - code: device.posture
     status: draft
-    source: TTA-3 5.8.1, D81
+    source:  
     entity_type: device
     value_type: object
     value_schema: data-model/device_posture.v1.schema.json
@@ -26,28 +26,28 @@ entries:
     description: {ko: "기기 자세", en: "Device posture"}
   - code: n2sf.clearance
     status: draft
-    source: KR-3 (N2SF grade stage, TTA-2 5.3.2)
+    source: N2SF grade stage
     entity_type: user
     value_type: string
     pii: false
     description: {ko: "보안 인가 등급 (O·S·C, PDP N2SF 등급 단계가 PEP가 보낸 값 대신 씀)", en: "Clearance (O, S, C); the PDP N2SF grade stage uses it instead of a PEP-supplied value"}
   - code: hr.department
     status: draft
-    source: TTA-2 example
+    source: example
     entity_type: user
     value_type: string
     pii: true
     description: {ko: "인사 부서", en: "HR department"}
   - code: authn.last_login_ip
     status: draft
-    source: DS-3 2.2 (authn event, merge latest)
+    source: 2.2 (authn event, merge latest
     entity_type: user
     value_type: string
     pii: true
     description: {ko: "마지막 로그인 주소 (authn 이벤트)", en: "Address of the last login (authn event)"}
   - code: authn.last_acr
     status: draft
-    source: DS-3 2.2 (authn event, merge latest)
+    source: 2.2 (authn event, merge latest
     entity_type: user
     value_type: string
     pii: false

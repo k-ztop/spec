@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/events/authn.v1.schema.json",
   "title": "AuthnEventData",
-  "description": "kr.ztop.authn.v1 - login, MFA and token state (TTA-4 5.5.4). OCSF: Authentication (3002); MFA enroll/change Account Change (3001). [draft] type fields.",
+  "description": "kr.ztop.authn.v1 - login, MFA and token state. OCSF: Authentication (3002); MFA enroll/change Account Change (3001). [draft] type fields.",
   "type": "object",
   "properties": {
     "tenant_id": {
@@ -56,7 +56,7 @@
     },
     "username": {
       "type": "string",
-      "description": "Login name at the IdP. Personal data: masked in the store and SIEM (D80), sent unmasked only to runtime subscribers (DS-3 2.4 alias). [draft]"
+      "description": "Login name at the IdP. Personal data: masked in the store and SIEM, sent unmasked only to runtime subscribers (alias). [draft]"
     },
     "email": {
       "type": "string",

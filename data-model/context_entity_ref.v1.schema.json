@@ -2,12 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/context_entity_ref.v1.schema.json",
   "title": "ContextEntityRef",
-  "description": "Entity of the PCH (formerly PIP) policy context contract (RFC 0001, D138-D146): type and id plus the authority that issued the id. Without authority the tenant's default authority is meant (the tenant realm issuer for users, the tenant asset register for devices); a tenant without one rejects the omission (validation_failed, errors[].code authority_required). The store keeps one canonical id per tenant; (authority, id) is resolved to it through the alias table, so the same name from two authorities is two entities. [draft]",
+  "description": "Entity of the PCH (formerly PIP) policy context contract (D138-D146): type and id plus the authority that issued the id. Without authority the tenant's default authority is meant (the tenant realm issuer for users, the tenant asset register for devices); a tenant without one rejects the omission (validation_failed, errors[].code authority_required). The store keeps one canonical id per tenant; (authority, id) is resolved to it through the alias table, so the same name from two authorities is two entities. [draft]",
   "type": "object",
   "properties": {
     "type": {
       "type": "string",
-      "description": "Entity type from data-model/catalog/entity_types.yaml (user, device, session, workload ...).",
+      "description": "Entity type from data-model/catalog/entity_types.yaml (user, device, session, workload...).",
       "minLength": 1,
       "maxLength": 64
     },

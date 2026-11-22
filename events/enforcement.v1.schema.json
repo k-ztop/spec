@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/events/enforcement.v1.schema.json",
   "title": "EnforcementEventData",
-  "description": "kr.ztop.enforcement.v1 - PEP enforcement (TTA-4 5.5.2). OCSF: Web Resource Access Activity (6004); block/quarantine commands Network Remediation Activity (7004). [draft] type fields.",
+  "description": "kr.ztop.enforcement.v1 - PEP enforcement. OCSF: Web Resource Access Activity (6004); block/quarantine commands Network Remediation Activity (7004). [draft] type fields.",
   "type": "object",
   "properties": {
     "tenant_id": {

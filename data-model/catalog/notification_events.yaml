@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of notification events with recipients, default channels and mandatory flags.
 
-# Notification events (UI 01 section 7.2, UQ-3, G-8). defaults = screen/email/os.
+# Notification events (UI 01 section 7.2, UQ-3). defaults = screen/email/os.
 # mandatory: cannot be turned off in NotificationPreference.
 catalog: notification_events
 entries:
@@ -130,7 +130,7 @@ entries:
     description: {ko: "계정·권한 점검 시기", en: "Account and privilege review due"}
   - code: rule_disabled
     status: draft
-    source: D171 (2026-10-22)
+    source: 2026-10-22
     recipients: "security officer, tenant ZT admin"
     defaults: {screen: true, email: true, os: false}
     mandatory: false

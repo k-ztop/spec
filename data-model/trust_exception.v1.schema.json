@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/trust_exception.v1.schema.json",
   "title": "TrustException",
-  "description": "Trust exception request (D17, TTA-3 5.10). State is shown in status.phase: InReview -> Approved/Rejected -> Published -> Retired.",
+  "description": "Trust exception request. State is shown in status.phase: InReview -> Approved/Rejected -> Published -> Retired.",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -105,7 +105,7 @@
         "risk_threshold",
         "device_posture"
       ],
-      "description": "[draft] values (RP-11)."
+      "description": "[draft] values."
     }
   }
 }

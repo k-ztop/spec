@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/policy.v1.schema.json",
   "title": "Policy",
-  "description": "Policy (TTA-3 5.7).",
+  "description": "Policy.",
   "type": "object",
   "properties": {
     "apiVersion": {
@@ -39,7 +39,7 @@
         },
         "language": {
           "type": "string",
-          "description": "rego, cedar, xacml ..."
+          "description": "rego, cedar, xacml..."
         },
         "source": {
           "$ref": "#/$defs/PolicySource"

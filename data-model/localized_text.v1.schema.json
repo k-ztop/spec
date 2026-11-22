@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/localized_text.v1.schema.json",
   "title": "LocalizedText",
-  "description": "Text per language as a map from language tag to text (D30). ko and en are required; more languages may be added.",
+  "description": "Text per language as a map from language tag to text. ko and en are required; more languages may be added.",
   "type": "object",
   "required": [
     "ko",

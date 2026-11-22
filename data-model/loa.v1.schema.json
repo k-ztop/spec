@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/loa.v1.schema.json",
   "title": "Loa",
-  "description": "K-ZTOP level of assurance for policy use (D15, TTA-3 5.14). Not the same as NIST AAL. [draft] level definitions.",
+  "description": "K-ZTOP level of assurance for policy use. Not the same as NIST AAL. [draft] level definitions.",
   "type": "string",
   "enum": [
     "loa1",

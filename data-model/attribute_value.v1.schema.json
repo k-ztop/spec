@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/attribute_value.v1.schema.json",
   "title": "AttributeValue",
-  "description": "One attribute value (TTA-3 5.5). Merge rule: highest-priority source within freshness_ttl.",
+  "description": "One attribute value. Merge rule: highest-priority source within freshness_ttl.",
   "type": "object",
   "properties": {
     "entity": {
@@ -27,7 +27,7 @@
     "expires_at": {
       "type": "string",
       "format": "date-time",
-      "description": "End of validity (value ttl or attribute TTL). After it F2 reports the attribute missing with EXPIRED; the PDP caps the decision ttl at the earliest expires_at of the attributes it used (KF-PIP-13). Absent: no limit. [draft]",
+      "description": "End of validity (value ttl or attribute TTL). After it F2 reports the attribute missing with EXPIRED; the PDP caps the decision ttl at the earliest expires_at of the attributes it used. Absent: no limit. [draft]",
       "readOnly": true
     },
     "stale": {

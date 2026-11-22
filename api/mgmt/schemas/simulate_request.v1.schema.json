@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/api/mgmt/schemas/simulate_request.v1.schema.json",
   "title": "SimulateRequest",
-  "description": "M6 Simulate: preview of requests against a policy set version, decision replay by decision_id (RP-03 pending), or impact review of a draft against recent decisions (G-13). A draft that is not saved yet can be sent in draft (UI-19).",
+  "description": "M6 Simulate: preview of requests against a policy set version, decision replay by decision_id, or impact review of a draft against recent decisions. A draft that is not saved yet can be sent in draft.",
   "type": "object",
   "properties": {
     "policy_set": {
@@ -39,7 +39,7 @@
     "ImpactReview": {
       "title": "ImpactReview",
       "type": "object",
-      "description": "Re-evaluate recent decisions with baseline and draft (G-13). The draft is the version in version, or the unsaved draft in draft (UI-19). Masked attributes are filled from current PIP values; decisions that cannot be rebuilt are counted as not_reevaluable. [draft]",
+      "description": "Re-evaluate recent decisions with baseline and draft. The draft is the version in version, or the unsaved draft in draft. Masked attributes are filled from current PIP values; decisions that cannot be rebuilt are counted as not_reevaluable. [draft]",
       "properties": {
         "baseline_version": {
           "type": "integer",
@@ -73,7 +73,7 @@
     "SimulationDraft": {
       "title": "SimulationDraft",
       "type": "object",
-      "description": "Unsaved draft (UI-19): evaluated in place of the stored content for requests and impact. Policies listed here replace stored policies of the same name or are added; policy_set replaces the set's spec. Nothing is stored, no approval is opened, and the server validates the draft first (422 on errors). [draft]",
+      "description": "Unsaved draft: evaluated in place of the stored content for requests and impact. Policies listed here replace stored policies of the same name or are added; policy_set replaces the set's spec. Nothing is stored, no approval is opened, and the server validates the draft first (422 on errors). [draft]",
       "properties": {
         "policy_set": {
           "$ref": "../../../data-model/policy_set.v1.schema.json#/$defs/PolicySetSpec",

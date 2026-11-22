@@ -1,116 +1,116 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of problem type codes with HTTP status and descriptions.
 
-# Problem type codes (basic design 3.0, TTA-2 5.2). One problems/<code>.md per entry.
+# Problem type codes. One problems/<code>.md per entry.
 # Validated by speccheck against data-model/catalog/catalog.v1.schema.json.
 catalog: problems
 entries:
   - code: invalid_request
     status: draft
     http_status: 400
-    source: basic design 3.0
+    source: 
     description:
       ko: 요청 형식 오류
       en: Invalid request
   - code: validation_failed
     status: draft
     http_status: 422
-    source: basic design 3.0
+    source: 
     description:
       ko: 검증 실패
       en: Validation failed
   - code: unauthenticated
     status: draft
     http_status: 401
-    source: basic design 3.0
+    source: 
     description:
       ko: 인증 필요
       en: Unauthenticated
   - code: forbidden
     status: draft
     http_status: 403
-    source: basic design 3.0
+    source: 
     description:
       ko: 권한 없음
       en: Forbidden
   - code: unknown_sample
     status: draft
     http_status: 422
-    source: sample manifest v0.2 (SP-E)
+    source: sample manifest v0.2 (SP-E
     description:
       ko: 등록되지 않은 샘플
       en: Unknown sample
   - code: tenant_mismatch
     status: draft
     http_status: 403
-    source: basic design 3.0
+    source: 
     description:
       ko: 테넌트 불일치
       en: Tenant mismatch
   - code: not_found
     status: draft
     http_status: 404
-    source: basic design 3.0
+    source: 
     description:
       ko: 대상 없음
       en: Not found
   - code: version_conflict
     status: draft
     http_status: 409
-    source: basic design 3.0
+    source: 
     description:
       ko: 버전 충돌
       en: Version conflict
   - code: approval_required
     status: draft
     http_status: 202
-    source: basic design 3.0
+    source: 
     description:
       ko: 결재 대기
       en: Approval required
   - code: rate_limited
     status: draft
     http_status: 429
-    source: basic design 3.0
+    source: 
     description:
       ko: 요청 한도 초과
       en: Rate limited
   - code: unsupported_function
     status: draft
     http_status: 501
-    source: basic design 3.0
+    source: 
     description:
       ko: 지원하지 않는 함수
       en: Unsupported function
   - code: unavailable
     status: draft
     http_status: 503
-    source: basic design 3.0
+    source: 
     description:
       ko: 일시 사용 불가
       en: Unavailable
   - code: internal_error
     status: draft
     http_status: 500
-    source: basic design 3.0
+    source: 
     description:
       ko: 내부 오류
       en: Internal error
   - code: payload_too_large
     status: draft
     http_status: 413
-    source: RFC 0001 3.12
+    source: 
     description:
       ko: 요청 크기 초과
       en: Payload too large
   - code: cursor_expired
     status: draft
     http_status: 410
-    source: RFC 0001 3.12
+    source: 
     description:
       ko: 커서 보관 기한 지남
       en: Cursor expired

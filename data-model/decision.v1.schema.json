@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k-ztop/spec/blob/main/data-model/decision.v1.schema.json",
   "title": "Decision",
-  "description": "Access decision (AuthZEN 1.0 Decision + K-ZTOP context, TTA-2 5.3.3). A conditional result (step-up etc.) is decision=false plus obligations; context.result gives the four-state outcome (D127). evaluated_at and latency_us are recorded in the decision event, not here.",
+  "description": "Access decision (AuthZEN 1.0 Decision + K-ZTOP context). A conditional result (step-up etc.) is decision=false plus obligations; context.result gives the four-state outcome. evaluated_at and latency_us are recorded in the decision event, not here.",
   "type": "object",
   "properties": {
     "decision": {
@@ -47,23 +47,23 @@
         },
         "ttl": {
           "type": "integer",
-          "description": "Seconds the PEP may cache this decision. Permit: min(policy ttl, session time left, time to reauthentication, attribute freshness left, exception expiry, cell and model upper bounds) (D127, M-7), so repeated re-evaluation never extends access. Deny, pending and error: 0. [draft]",
+          "description": "Seconds the PEP may cache this decision. Permit: min(policy ttl, session time left, time to reauthentication, attribute freshness left, exception expiry, cell and model upper bounds), so repeated re-evaluation never extends access. Deny, pending and error: 0. [draft]",
           "minimum": 0
         },
         "decision_token": {
           "type": "string",
-          "description": "Decision token (JWT, D21). Present on permit."
+          "description": "Decision token (JWT). Present on permit."
         },
         "result": {
           "$ref": "#/$defs/DecisionResult"
         },
         "context_snapshot_id": {
           "type": "string",
-          "description": "PCH snapshot the decision read (RFC 0001 3.14); only when the PDP reads the policy context query. [draft]"
+          "description": "PCH snapshot the decision read; only when the PDP reads the policy context query. [draft]"
         },
         "context_revisions": {
           "type": "array",
-          "description": "Context revision of each entity the decision read. A PEP does not cache a decision older than an invalidation revision it already saw (PCH-T22). [draft]",
+          "description": "Context revision of each entity the decision read. A PEP does not cache a decision older than an invalidation revision it already saw. [draft]",
           "items": {
             "$ref": "#/$defs/ContextRevision"
           }
@@ -85,7 +85,7 @@
         "deny",
         "error"
       ],
-      "description": "K-ZTOP four-state convention on top of the AuthZEN boolean (D127, M-3): permit (decision true), permit_conditional (decision true with obligations the PEP can enforce), pending (decision false; step-up or approval first - a step_up obligation or APPROVAL_REQUIRED says which, then ask again), deny (decision false), error (decision false; evaluation error, EVAL_* reason codes). A PEP that does not read it stays correct with the boolean. [draft]"
+      "description": "K-ZTOP four-state convention on top of the AuthZEN boolean: permit (decision true), permit_conditional (decision true with obligations the PEP can enforce), pending (decision false; step-up or approval first - a step_up obligation or APPROVAL_REQUIRED says which, then ask again), deny (decision false), error (decision false; evaluation error, EVAL_* reason codes). A PEP that does not read it stays correct with the boolean. [draft]"
     },
     "ContextRevision": {
       "title": "ContextRevision",

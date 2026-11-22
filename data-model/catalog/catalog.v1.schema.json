@@ -37,7 +37,7 @@
         },
         "source": {
           "type": "string",
-          "description": "Decision or document reference, e.g. TTA-3 5.4."
+          "description": "Decision or document reference, e.g.."
         },
         "description": {
           "$ref": "../localized_text.v1.schema.json"

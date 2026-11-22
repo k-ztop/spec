@@ -1,48 +1,48 @@
 # SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Author: Jail Koo (구자일) <jikoo@sgacorp.kr>
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
 # Created: 2026-10-17
 # Purpose: Catalog of obligation types that a PEP must carry out when returned with a decision.
 
-# Obligation types (TTA-3 5.4). PEP type handlers carry them out; a PEP that cannot handle an
+# Obligation types. PEP type handlers carry them out; a PEP that cannot handle an
 # obligation must not grant access (decision token rule 10).
 catalog: obligation_types
 entries:
   - code: step_up
     status: draft
-    source: TTA-3 5.4
+    source: 
     params: {acr_values: string, max_age: integer}
     description: {ko: 추가 인증 요구 (OIDC acr_values·max_age), en: Ask the IdP for step-up (OIDC acr_values and max_age)}
   - code: session_ttl
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 세션 유지 시간 제한, en: Limit the session lifetime}
   - code: mask
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 화면·응답 일부 가림, en: Mask parts of the response}
   - code: watermark
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 워터마크 표시, en: Show a watermark}
   - code: record
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 세션 녹화, en: Record the session}
   - code: clipboard_block
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 클립보드 차단, en: Block the clipboard}
   - code: download_block
     status: draft
-    source: TTA-3 5.4
+    source: 
     description: {ko: 내려받기 차단, en: Block downloads}
   - code: upload_block
     status: draft
-    source: G-SM-2 (samples - RBI, PAM file transfer)
+    source: samples - RBI, PAM file transfer
     description: {ko: 올리기(파일 업로드) 차단, en: Block uploads}
   - code: print_block
     status: draft
-    source: G-SM-2 (samples - RBI)
+    source: samples - RBI
     description: {ko: 인쇄 차단, en: Block printing}

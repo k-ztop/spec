@@ -19,7 +19,7 @@
     },
     "approval_request": {
       "type": "string",
-      "description": "ApprovalRequest created for this change, if any (TTA-2 5.8.3).",
+      "description": "ApprovalRequest created for this change, if any.",
       "format": "uuid"
     }
   },

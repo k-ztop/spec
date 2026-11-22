@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 SGA Solutions Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: SGA Solutions <sga-zt-platform@sgacorp.kr>
+# Created: 2026-10-17
+# Purpose: Index mapping every example file to the schema it must satisfy, validated by speccheck.
+
+# Every example and the schema it must satisfy. speccheck validates all of them.
+# Events: the envelope is checked with events/rules.v1.schema.json and data with its dataschema.
+examples:
+  - file: runtime/f1/evaluation.step_up.request.json
+    schema: data-model/access_evaluation_request.v1.schema.json
+    note: "F1 request for a C-grade page with loa2."
+  - file: runtime/f1/evaluation.step_up.response.json
+    schema: data-model/decision.v1.schema.json
+    note: "Conditional result = decision false + step_up obligation, ttl 0."
+  - file: runtime/f1/evaluation.permit.request.json
+    schema: data-model/access_evaluation_request.v1.schema.json
+    note: "Same request after step-up (loa3)."
+  - file: runtime/f1/evaluation.permit.response.json
+    schema: data-model/decision.v1.schema.json
+    note: "Permit with a decision token (sample, not a real token)."
+  - file: runtime/f1/decision_token.claims.json
+    schema: data-model/decision_token_claims.v1.schema.json
+    note: "Decision token claims; exp - iat = ttl 300."
+  - file: runtime/f1/evaluations.request.json
+    schema: api/runtime/schemas/access_evaluations_request.v1.schema.json
+    note: "Boxcar with defaults (AuthZEN 7.1.1)."
+  - file: runtime/f1/evaluations.response.json
+    schema: api/runtime/schemas/access_evaluations_response.v1.schema.json
+    note: "Decisions in request order."
+  - file: runtime/f1/authzen_configuration.json
+    schema: api/runtime/schemas/authzen_configuration.v1.schema.json
+    note: "PDP metadata (search not offered)."
+  - file: events/decision.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.decision.v1 event (data checked against dataschema)."
+  - file: events/enforcement.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.enforcement.v1 event (data checked against dataschema)."
+  - file: events/violation.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.violation.v1 event (data checked against dataschema)."
+  - file: events/authn.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.authn.v1 event (data checked against dataschema)."
+  - file: events/authn.admission.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.authn.v1 tenant admission denied."
+  - file: events/authn.session_end.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.authn.v1 session ended by the session count limit at a new sign-in."
+  - file: events/signal.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.signal.v1 event (data checked against dataschema)."
+  - file: events/change.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.change.v1 event (data checked against dataschema)."
+  - file: events/sync.json
+    schema: events/rules.v1.schema.json
+    note: "kr.ztop.sync.v1 event (data checked against dataschema)."
+  - file: mgmt/resources/policy.yaml
+    schema: data-model/policy.v1.schema.json
+    note: "Policy kept in Git."
+  - file: mgmt/resources/policy_set.yaml
+    schema: data-model/policy_set.v1.schema.json
+    note: "Policy set with deny-overrides."
+  - file: mgmt/resources/policy_model.yaml
+    schema: data-model/policy_model.v1.schema.json
+    note: "Tenant copy of the N2SF-type model, edition 2."
+  - file: mgmt/apply.request.json
+    schema: api/mgmt/schemas/apply_request.v1.schema.json
+    note: "Apply a policy set change with its change request."
+  - file: mgmt/apply.response.json
+    schema: api/mgmt/schemas/apply_response.v1.schema.json
+    note: "The change request waits for approval."
+  - file: mgmt/list.response.json
+    schema: api/mgmt/schemas/resource_list.v1.schema.json
+    note: "M2 GET /mgmt/v1/policies?filter=status.phase=\"Published\" AND metadata.labels.profile=\"n2sf\""
+  - file: mgmt/versions.response.json
+    schema: api/mgmt/schemas/resource_version_list.v1.schema.json
+    note: "GET /mgmt/v1/policy-sets/ps-main/versions: the versions that exist, newest first."
+  - file: mgmt/validate.response.json
+    schema: api/mgmt/schemas/validate_response.v1.schema.json
+    note: "M5: failsafe allow on a C-grade PEP is refused."
+  - file: mgmt/simulate.request.json
+    schema: api/mgmt/schemas/simulate_request.v1.schema.json
+    note: "M6 preview."
+  - file: mgmt/simulate.response.json
+    schema: api/mgmt/schemas/simulate_response.v1.schema.json
+    note: "M6 result."
+  - file: mgmt/publish.request.json
+    schema: api/mgmt/schemas/policy_publish_request.v1.schema.json
+    note: "M7 publish."
+  - file: mgmt/publish.response.json
+    schema: api/mgmt/schemas/policy_publish_response.v1.schema.json
+    note: "M7 result."
+  - file: mgmt/problem.version_conflict.json
+    schema: api/common/schemas/problem.v1.schema.json
+    note: "RFC 9457 problem."
+  - file: mgmt/problem.validation_failed.json
+    schema: api/common/schemas/problem.v1.schema.json
+    note: "Approver tried to write ApprovalRequest.spec.state."
+  - file: events/signal.outbound.json
+    schema: events/rules.v1.schema.json
+    note: "Risk change sent to SSF receivers."
+  - file: events/context.json
+    schema: events/rules.v1.schema.json
+    note: "Context change after an observation (no values)."
+  - file: runtime/f1/evaluation.context_revisions.response.json
+    schema: data-model/decision.v1.schema.json
+    note: "Permit with the PCH snapshot and context revisions it read."

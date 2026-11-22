@@ -25,7 +25,7 @@ info:
     identifier: Apache-2.0
 servers:
 - url: https://{tenant}-admin.{server}
-  description: Tenant management host (UI-14); the user host is {tenant}.{server}.
+  description: Tenant management host; the user host is {tenant}.{server}.
   variables:
     tenant:
       default: default
@@ -174,7 +174,7 @@ paths:
       tags:
       - resources
       operationId: Apply
-      summary: M3 Apply — declarative upsert of several kinds; also import.
+      summary: M3 Apply - declarative upsert of several kinds; also import.
       parameters:
       - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
       requestBody:
@@ -211,7 +211,7 @@ paths:
       tags:
       - resources
       operationId: Validate
-      summary: M5 Validate — syntax, conflict, schema and connection test without applying.
+      summary: M5 Validate - syntax, conflict, schema and connection test without applying.
       parameters:
       - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
       requestBody:
@@ -240,7 +240,7 @@ paths:
       tags:
       - policy
       operationId: Simulate
-      summary: M6 Simulate — preview, or decision replay with decision_id (RP-03 pending).
+      summary: M6 Simulate - preview, or decision replay with decision_id.
       parameters:
       - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
       requestBody:
@@ -271,7 +271,7 @@ paths:
       tags:
       - policy
       operationId: PublishPolicy
-      summary: M7 Publish — deploy a policy set version; an older version is a rollback.
+      summary: M7 Publish - deploy a policy set version; an older version is a rollback.
       description: The server checks in one transaction that the version and digest equal the approved
         ones.
       parameters:
@@ -290,7 +290,7 @@ paths:
               schema:
                 $ref: ./schemas/policy_publish_response.v1.schema.json
         '202':
-          description: approval_required — waiting for approval; approval_request set.
+          description: approval_required - waiting for approval; approval_request set.
           content:
             application/json:
               schema:
@@ -314,7 +314,7 @@ paths:
       tags:
       - audit
       operationId: GetProductInfo
-      summary: Product, version, build and component versions (M-ADM-03, CM-04, S-16). Administrators
+      summary: Product, version, build and component versions. Administrators
         only. [draft]
       parameters:
       - $ref: ../common/common.openapi.yaml#/components/parameters/XRequestId
@@ -348,7 +348,7 @@ components:
       name: kind
       in: path
       required: true
-      description: kebab-case plural of the kind (SP-16).
+      description: kebab-case plural of the kind.
       schema:
         type: string
         enum:

@@ -1,6 +1,6 @@
 # 데이터 모델 / Data model
 
-JSON Schema 2020-12. `$id` = `https://github.com/k-ztop/spec/blob/main/data-model/<file>` (SP-1). TTA ③ 초안의 기계용 정본입니다.
+JSON Schema 2020-12. `$id` = `https://github.com/k-ztop/spec/blob/main/data-model/<file>`. 초안의 기계용 정본입니다.
 
 | 종류 / Kind | 파일 / Files |
 |---|---|
@@ -9,7 +9,7 @@ JSON Schema 2020-12. `$id` = `https://github.com/k-ztop/spec/blob/main/data-mode
 | 접근 요청 (AuthZEN) | `access_subject`, `access_resource`, `access_action`, `access_context`, `access_evaluation_request` |
 | 결정 / Decision | `decision`(+`DecisionContext`), `obligation`, `decision_token_claims` |
 | 값 타입 / Values | `entity_ref`, `n2sf_grade`, `loa`, `localized_text`, `risk`, `attribute_value`, `device_posture`, `enforcement_command_type`, `bundle`, `bundle_content` |
-| 코드 목록 / Catalogs | `catalog/*.yaml` (근거 코드, 의무 유형, 행위, 엔터티 유형, 표준 속성, CAEP 이벤트, 알림 사건) — 형식 `catalog/catalog.v1.schema.json` |
+| 코드 목록 / Catalogs | `catalog/*.yaml` (근거 코드, 의무 유형, 행위, 엔터티 유형, 표준 속성, CAEP 이벤트, 알림 사건) - 형식 `catalog/catalog.v1.schema.json` |
 
 작성 규칙 / Authoring rules (speccheck가 검사):
 
