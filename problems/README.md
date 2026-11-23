@@ -17,6 +17,7 @@ Errors of the K-ZTOP-defined REST APIs are RFC 9457 Problem Details.
 | [`tenant_mismatch`](tenant_mismatch.md) | 403 | 테넌트 불일치 | Tenant mismatch |
 | [`not_found`](not_found.md) | 404 | 대상 없음 | Not found |
 | [`version_conflict`](version_conflict.md) | 409 | 버전 충돌 | Version conflict |
+| [`in_use`](in_use.md) | 409 | 다른 리소스가 쓰고 있음 | In use |
 | [`approval_required`](approval_required.md) | 202 | 결재 대기 | Approval required |
 | [`rate_limited`](rate_limited.md) | 429 | 요청 한도 초과 | Rate limited |
 | [`unsupported_function`](unsupported_function.md) | 501 | 지원하지 않는 함수 | Unsupported function |

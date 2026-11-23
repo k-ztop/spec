@@ -65,6 +65,13 @@ entries:
     description:
       ko: 버전 충돌
       en: Version conflict
+  - code: in_use
+    status: draft
+    http_status: 409
+    source: M4 Delete
+    description:
+      ko: 다른 리소스가 쓰고 있음
+      en: In use
   - code: approval_required
     status: draft
     http_status: 202

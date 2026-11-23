@@ -101,7 +101,7 @@ paths:
         '404':
           $ref: ../common/common.openapi.yaml#/components/responses/NotFound
         '409':
-          $ref: ../common/common.openapi.yaml#/components/responses/Conflict
+          $ref: ../common/common.openapi.yaml#/components/responses/DeleteConflict
         '500':
           $ref: ../common/common.openapi.yaml#/components/responses/InternalError
   /mgmt/v1/{kind}/{id}/versions:

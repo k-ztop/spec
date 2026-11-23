@@ -51,8 +51,7 @@
           "description": "common -> domain -> organization -> site."
         },
         "combining": {
-          "type": "string",
-          "description": "Combining rule; can express XACML combining algorithms (deny-overrides, permit-overrides, first-applicable...)."
+          "$ref": "#/$defs/PolicySetCombining"
         }
       },
       "required": [
@@ -60,6 +59,17 @@
         "combining"
       ],
       "additionalProperties": false
+    },
+    "PolicySetCombining": {
+      "title": "PolicySetCombining",
+      "type": "string",
+      "enum": [
+        "deny-overrides",
+        "permit-overrides",
+        "first-applicable",
+        "all-must-permit"
+      ],
+      "description": "Combining rule: deny-overrides - any deny wins, a permit needs at least one applicable permit; permit-overrides - any permit wins; first-applicable - the first policy in policies that applies decides; all-must-permit - every policy applies and permits. No applicable policy is a deny (DENY_NO_POLICY)."
     }
   }
 }

@@ -150,6 +150,15 @@ components:
         application/problem+json:
           schema:
             $ref: './schemas/problem.v1.schema.json'
+    DeleteConflict:
+      description: version_conflict - the version query parameter does not match; or in_use - another resource refers to this one (a policy set lists the policy, a site uses the model, the policy set is published).
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './schemas/problem.v1.schema.json'
     UnprocessableEntity:
       description: validation_failed - rejected by validation (policy syntax, schema, conflicts, server-only fields).
       headers:
