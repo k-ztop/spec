@@ -27,6 +27,19 @@
 | `subject`, `datacontenttype` | 아니오 | CloudEvents 표준 속성 |
 | `requestid`, `sessionid`, `decisionid`, `policyrev`, `pepid`, `traceparent` | 유형에 따라 | K-ZTOP 확장. 예: 결정 이벤트는 `decisionid`·`policyrev` 필수 |
 
+### 2.1 유형별 필수 확장
+
+| 유형 | 반드시 있는 확장 | 예외 |
+|---|---|---|
+| `decision` | `decisionid`, `policyrev` | - |
+| `enforcement` | `pepid`, `decisionid` | `data.command`가 있으면 `decisionid`는 없어도 됨 |
+| `violation` | `decisionid` | `data.rule`이 `M-`로 시작하면 `decisionid`는 없어도 됨 |
+| `sync` | `pepid` | - |
+| `authn` | 없음 | - |
+| `signal` | 없음 | - |
+| `change` | 없음 | - |
+| `context` | 없음 | - |
+
 유형별 필수 확장과 `type`·`dataschema` 짝은 `events/rules.v1.schema.json`이 검사합니다.
 
 ## 3. 공통 `data` 필드
@@ -100,6 +113,6 @@ OCSF 대응은 각 스키마의 `description`에 적었고, 필드 단위 대응
 |---|---|
 | T-EV-01 | 봉투 필수 속성이 모두 있음 |
 | T-EV-02 | `type`과 `dataschema`가 짝을 이룸 |
-| T-EV-03 | 결정 이벤트에 `decisionid`·`policyrev`가 있음 |
+| T-EV-03 | 이벤트에 2.1절의 유형별 필수 확장이 모두 있음(예외 포함) |
 | T-EV-04 | `sequence`가 `source`마다 늘어남 |
 | T-EV-05 | 모든 예시가 스키마를 통과 |
