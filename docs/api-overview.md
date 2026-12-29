@@ -12,7 +12,7 @@
 | 필드 이름 | snake_case |
 | 시간 | RFC 3339 UTC (예: `2026-11-22T09:00:00Z`) |
 | 식별자 | 리소스 이름은 소문자·숫자·`-`, 결정 ID 등은 UUID |
-| 오류 | RFC 9457 `application/problem+json` (3절) |
+| 오류 | 관리 API는 RFC 9457 `application/problem+json` (3절), 판단 API는 AuthZEN 오류 문자열 (2.3절) |
 | 버전 | 경로에 메이저 판(`/v1`). 필드 추가는 같은 메이저에서 하고, 받는 쪽은 모르는 필드를 무시 |
 | 전송 | TLS 1.3 |
 | 테넌트 | 접속 주소로 정함: 판단 `https://<tenant>.<server>`, 관리 `https://<tenant>-admin.<server>` |
@@ -74,7 +74,7 @@ gRPC로는 `ztop.access.v1.AccessService`가 같은 정보를 주고받습니다
 | 허용 | `decision: true` (+ 의무) | 200 |
 | 거부 | `decision: false` + 이유 코드 | 200 |
 | 추가 인증 | `decision: false` + 의무 `step_up` | 200 |
-| 요청 오류 | problem+json | 4xx |
+| 오류 | 오류 문자열 (`text/plain`) | 400·401·403·500 |
 
 - AuthZEN 규칙에 따라 **거부도 HTTP 200**입니다. 4xx·5xx는 판단이 아니라 호출의 실패입니다.
 - PEP는 의무를 모두 집행할 수 있을 때만 허용을 씁니다. 그렇지 못하면 거부로 다룹니다.
@@ -86,6 +86,8 @@ PEP는 PDP에 상호 인증으로 접속합니다(PEP 인증서 mTLS가 기본).
 
 ## 3. 오류 (RFC 9457)
 
+정책 관리 API의 오류 형식입니다. 판단 API의 오류는 2.3절을 따릅니다.
+
 | 코드 | HTTP | 뜻 |
 |---|---|---|
 | `invalid_request` | 400 | 형식이 잘못된 요청 |
@@ -94,6 +96,7 @@ PEP는 PDP에 상호 인증으로 접속합니다(PEP 인증서 mTLS가 기본).
 | `tenant_mismatch` | 403 | 요청 테넌트와 자격 증명 테넌트가 다름 |
 | `not_found` | 404 | 없는 리소스 |
 | `version_conflict` | 409 | 판(version)이 맞지 않음 |
+| `in_use` | 409 | 다른 리소스가 쓰고 있어 지울 수 없음 |
 | `payload_too_large` | 413 | 요청이 너무 큼 |
 | `validation_failed` | 422 | 검증 실패 |
 | `approval_required` | 202 | 승인이 필요한 변경(접수만 됨) |
@@ -148,7 +151,7 @@ Apply(M3) → Validate(M5) → Simulate(M6, 선택) → 승인 → Publish(M7) �
 
 | ID | 항목 |
 |---|---|
-| T-API-01 | 판단 요청 필수 필드(`subject`·`resource`·`action`)가 없으면 `invalid_request` |
+| T-API-01 | 판단 요청 필수 필드(`subject`·`resource`·`action`)가 없으면 HTTP 400과 오류 문자열 |
 | T-API-02 | 거부 결정은 HTTP 200과 `decision: false`, 이유 코드 1개 이상 |
 | T-API-03 | `/.well-known/authzen-configuration` 응답이 스키마를 따름 |
 | T-API-04 | 판이 다른 수정은 `version_conflict` |
