@@ -5,11 +5,13 @@ JSON Schema 2020-12. `$id` = `https://github.com/k-ztop/spec/blob/main/data-mode
 | 종류 / Kind | 파일 / Files |
 |---|---|
 | 리소스 봉투 / Envelope | `resource_envelope`, `object_meta`, `resource_status`, `resource_phase`, `resource_kind` |
-| 리소스 kind (테넌트 `resource_kind`, 플랫폼 `platform_resource_kind`) | `policy`, `policy_set`, `profile`, `catalog_entry`, `provisioning_target`, `pep`, `provider`, `identity_provider`, `claim_mapping`, `source`, `risk_rule`, `policy_model`, `site`, `detection_rule`, `response_rule`, `playbook`, `playbook_run`, `webhook`, `role`, `admin`, `key`, `setting`, `resource`, `change_request`, `approval_line`, `approval_request`, `approval_delegation`, `trust_exception`, `response_action`, `tenant_admission`, `principal`, `loa_mapping`, `cas_client`, `radius_client`, `ldap_directory`, `api_client`, `secret`, `notification_preference`, `notification`, `risk_score`, `audit_export`, `retention_policy`, `admin_access_ip` / 플랫폼: `tenant`, `tenant_assignment`, `user`, `organization_idp`, `security_policy`, `mail_setting`, `siem_target`, `appearance`, `backup_schedule`, `recording_policy`, `sample`, `backup`, `container`, `certificate`, `release`, `alert`, `platform_operation` (+ `admin`, `admin_access_ip`, `secret`, `api_client`, `notification_preference`, `notification`, `audit_export` 공용) |
+| 리소스 kind (테넌트 `resource_kind`) | `policy`, `policy_set`, `pep`, `policy_model`, `site`, `detection_rule`, `response_rule`, `playbook`, `resource`, `trust_exception`, `loa_mapping` |
 | 접근 요청 (AuthZEN) | `access_subject`, `access_resource`, `access_action`, `access_context`, `access_evaluation_request` |
 | 결정 / Decision | `decision`(+`DecisionContext`), `obligation`, `decision_token_claims` |
-| 값 타입 / Values | `entity_ref`, `n2sf_grade`, `loa`, `localized_text`, `risk`, `attribute_value`, `device_posture`, `enforcement_command_type`, `bundle`, `bundle_content` |
+| 값 타입 / Values | `entity_ref`, `context_entity_ref`, `n2sf_grade`, `loa`, `localized_text`, `risk`, `attribute_value`, `enforcement_command_type`, `bundle`, `bundle_content`, `observation` |
 | 코드 목록 / Catalogs | `catalog/*.yaml` (근거 코드, 의무 유형, 행위, 엔터티 유형, 표준 속성, CAEP 이벤트, 알림 사건) - 형식 `catalog/catalog.v1.schema.json` |
+
+이 표에는 이 저장소에 파일이 있는 스키마만 적습니다. 표에 없는 kind는 공개판에 아직 없습니다.
 
 작성 규칙 / Authoring rules (speccheck가 검사):
 
