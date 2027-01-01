@@ -122,7 +122,7 @@
     "ConfirmationClaim": {
       "title": "ConfirmationClaim",
       "type": "object",
-      "description": "RFC 7800 confirmation (certificate binding). [draft] required.",
+      "description": "RFC 7800 confirmation (certificate binding): the PEP's certificate, also when a listed platform component called on its behalf. [draft] required.",
       "properties": {
         "x5t#S256": {
           "type": "string",

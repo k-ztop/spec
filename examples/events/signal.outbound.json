@@ -12,7 +12,7 @@
     "tenant_id": "default",
     "actor": {
       "type": "service",
-      "id": "ztop-pip"
+      "id": "pip"
     },
     "target": {
       "type": "user",

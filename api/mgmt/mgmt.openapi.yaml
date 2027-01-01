@@ -338,7 +338,15 @@ components:
         installation's IdP.
     automation:
       type: oauth2
-      description: Automation clients (OAuth 2.0 client credentials).
+      description: 'Automation clients (OAuth 2.0 client credentials, ApiClient). Scopes are kind x verb,
+
+        `<Kind>:<verb>` with verbs get, list, apply, delete, validate, simulate, publish, query,
+
+        export; `<Kind>:*` and `*:<verb>` are wildcards (ApiClient.scopes). Example: a pipeline
+
+        that deploys policies needs Policy:apply and PolicySet:publish.
+
+        '
       flows:
         clientCredentials:
           tokenUrl: https://auth.ztop.example.org/realms/ztop/protocol/openid-connect/token

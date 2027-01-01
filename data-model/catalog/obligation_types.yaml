@@ -11,32 +11,32 @@ catalog: obligation_types
 entries:
   - code: step_up
     status: draft
-    source: 
+    source: K-ZTOP
     params: {acr_values: string, max_age: integer}
     description: {ko: 추가 인증 요구 (OIDC acr_values·max_age), en: Ask the IdP for step-up (OIDC acr_values and max_age)}
   - code: session_ttl
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 세션 유지 시간 제한, en: Limit the session lifetime}
   - code: mask
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 화면·응답 일부 가림, en: Mask parts of the response}
   - code: watermark
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 워터마크 표시, en: Show a watermark}
   - code: record
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 세션 녹화, en: Record the session}
   - code: clipboard_block
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 클립보드 차단, en: Block the clipboard}
   - code: download_block
     status: draft
-    source: 
+    source: K-ZTOP
     description: {ko: 내려받기 차단, en: Block downloads}
   - code: upload_block
     status: draft

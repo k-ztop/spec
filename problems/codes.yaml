@@ -12,56 +12,56 @@ entries:
   - code: invalid_request
     status: draft
     http_status: 400
-    source: 
+    source: K-ZTOP
     description:
       ko: 요청 형식 오류
       en: Invalid request
   - code: validation_failed
     status: draft
     http_status: 422
-    source: 
+    source: K-ZTOP
     description:
       ko: 검증 실패
       en: Validation failed
   - code: unauthenticated
     status: draft
     http_status: 401
-    source: 
+    source: K-ZTOP
     description:
       ko: 인증 필요
       en: Unauthenticated
   - code: forbidden
     status: draft
     http_status: 403
-    source: 
+    source: K-ZTOP
     description:
       ko: 권한 없음
       en: Forbidden
   - code: unknown_sample
     status: draft
     http_status: 422
-    source: sample manifest v0.2 (SP-E
+    source: sample manifest v0.2 (SP-E)
     description:
       ko: 등록되지 않은 샘플
       en: Unknown sample
   - code: tenant_mismatch
     status: draft
     http_status: 403
-    source: 
+    source: K-ZTOP
     description:
       ko: 테넌트 불일치
       en: Tenant mismatch
   - code: not_found
     status: draft
     http_status: 404
-    source: 
+    source: K-ZTOP
     description:
       ko: 대상 없음
       en: Not found
   - code: version_conflict
     status: draft
     http_status: 409
-    source: 
+    source: K-ZTOP
     description:
       ko: 버전 충돌
       en: Version conflict
@@ -75,49 +75,49 @@ entries:
   - code: approval_required
     status: draft
     http_status: 202
-    source: 
+    source: K-ZTOP
     description:
       ko: 결재 대기
       en: Approval required
   - code: rate_limited
     status: draft
     http_status: 429
-    source: 
+    source: K-ZTOP
     description:
       ko: 요청 한도 초과
       en: Rate limited
   - code: unsupported_function
     status: draft
     http_status: 501
-    source: 
+    source: K-ZTOP
     description:
       ko: 지원하지 않는 함수
       en: Unsupported function
   - code: unavailable
     status: draft
     http_status: 503
-    source: 
+    source: K-ZTOP
     description:
       ko: 일시 사용 불가
       en: Unavailable
   - code: internal_error
     status: draft
     http_status: 500
-    source: 
+    source: K-ZTOP
     description:
       ko: 내부 오류
       en: Internal error
   - code: payload_too_large
     status: draft
     http_status: 413
-    source: 
+    source: K-ZTOP
     description:
       ko: 요청 크기 초과
       en: Payload too large
   - code: cursor_expired
     status: draft
     http_status: 410
-    source: 
+    source: K-ZTOP
     description:
       ko: 커서 보관 기한 지남
       en: Cursor expired

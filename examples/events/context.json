@@ -12,7 +12,7 @@
     "tenant_id": "default",
     "actor": {
       "type": "workload",
-      "id": "ztop-pip"
+      "id": "pip"
     },
     "action": "context_changed",
     "outcome": "success",

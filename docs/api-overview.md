@@ -79,6 +79,7 @@ gRPC로는 `ztop.access.v1.AccessService`가 같은 정보를 주고받습니다
 - AuthZEN 규칙에 따라 **거부도 HTTP 200**입니다. 4xx·5xx는 판단이 아니라 호출의 실패입니다.
 - PEP는 의무를 모두 집행할 수 있을 때만 허용을 씁니다. 그렇지 못하면 거부로 다룹니다.
 - `ttl`(초) 동안 같은 요청의 결과를 캐시할 수 있습니다. 거부와 추가 인증은 `ttl` 0입니다.
+- PDP가 중앙(관리 서버)과 단절되면 모든 응답에 헤더 `Ztop-Central-Link: down`을 붙입니다. 이때 C·S 등급 자원은 `DENY_GRADE_DISCONNECTED`로 거부하고, O 등급은 갖고 있는 번들로 판단합니다. 이 헤더를 받은 PEP는 O 등급으로 확인되지 않은 캐시의 허용을 `ttl`이 남았어도 버립니다.
 
 ### 2.4 인증
 
@@ -106,6 +107,8 @@ PEP는 PDP에 상호 인증으로 접속합니다(PEP 인증서 mTLS가 기본).
 | `unavailable` | 503 | 일시적으로 쓸 수 없음 |
 | `internal_error` | 500 | 내부 오류 |
 | `cursor_expired` | 410 | 목록 커서 만료 |
+
+문자열이 스키마의 `maxLength`를 넘거나 목록이 `maxItems`를 넘으면 `validation_failed`(422)이고, `errors[].code`는 각각 `max_length`, `max_items`입니다. 길이는 바이트가 아니라 글자(코드 포인트) 수로 셉니다.
 
 정확한 상태 코드와 설명은 `problems/codes.yaml`과 `problems/*.md`가 정본입니다.
 

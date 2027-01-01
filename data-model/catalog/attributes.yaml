@@ -10,7 +10,7 @@ catalog: attributes
 entries:
   - code: risk.score
     status: draft
-    source:  
+    source: K-ZTOP
     entity_type: user
     value_type: object
     value_schema: data-model/risk.v1.schema.json
@@ -18,12 +18,20 @@ entries:
     description: {ko: "위험점수 (0~100, 높을수록 위험)", en: "Risk score (0..100, higher is riskier)"}
   - code: device.posture
     status: draft
-    source:  
+    source: K-ZTOP
     entity_type: device
     value_type: object
     value_schema: data-model/device_posture.v1.schema.json
     pii: false
     description: {ko: "기기 자세", en: "Device posture"}
+  - code: device.registration
+    status: draft
+    source: K-ZTOP
+    entity_type: device
+    value_type: object
+    value_schema: data-model/device_registration.v1.schema.json
+    pii: false
+    description: {ko: "기기 등록 상태 (관리 서버 기기 원장: 등록 여부·상태·소유자, 정보원이 보고하지 않음)", en: "Device registration (the management server's device registry: registered, state, owner; not reported by Sources)"}
   - code: n2sf.clearance
     status: draft
     source: N2SF grade stage
@@ -40,14 +48,14 @@ entries:
     description: {ko: "인사 부서", en: "HR department"}
   - code: authn.last_login_ip
     status: draft
-    source: 2.2 (authn event, merge latest
+    source: 2.2 (authn event, merge latest)
     entity_type: user
     value_type: string
     pii: true
     description: {ko: "마지막 로그인 주소 (authn 이벤트)", en: "Address of the last login (authn event)"}
   - code: authn.last_acr
     status: draft
-    source: 2.2 (authn event, merge latest
+    source: 2.2 (authn event, merge latest)
     entity_type: user
     value_type: string
     pii: false

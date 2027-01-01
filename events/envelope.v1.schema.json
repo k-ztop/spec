@@ -16,7 +16,7 @@
     },
     "source": {
       "type": "string",
-      "description": "/ztop/<tenant>/<component>/<instance>, e.g. /ztop/default/pdp/pdp-0.",
+      "description": "/ztop/<tenant>/<component>/<instance>, e.g. /ztop/default/pdp/pdp-0. Component and instance are logical names (e.g. idp/idp-0, pdp/pdp-0), never a host name or an internal service name. Actor ids of platform components are public names too (manager, pip, crypto, scim, scim-provisioning, idp-sync).",
       "pattern": "^/ztop/[a-z][a-z0-9-]{2,31}/[a-z0-9-]+/[A-Za-z0-9._-]+$"
     },
     "type": {

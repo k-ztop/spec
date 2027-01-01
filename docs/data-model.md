@@ -45,12 +45,12 @@
 | `record` | 세션 기록 |
 | `clipboard_block`, `download_block`, `upload_block`, `print_block` | 복사·내려받기·올리기·인쇄 막기 |
 
-### 3.2 이유 코드 (`catalog/reason_codes.yaml`, 40개)
+### 3.2 이유 코드 (`catalog/reason_codes.yaml`, 41개)
 
 | 묶음 | 예 |
 |---|---|
 | 허용 | `ALLOW_POLICY`, `ALLOW_RESTRICTED`, `ALLOW_FAILSAFE` |
-| 정책·등급 | `DENY_NO_POLICY`, `DENY_GRADE`, `DENY_CELL`, `DENY_NO_MODEL` |
+| 정책·등급 | `DENY_NO_POLICY`, `DENY_GRADE`, `DENY_GRADE_DISCONNECTED`, `DENY_CELL`, `DENY_NO_MODEL` |
 | 인증·위험 | `STEP_UP_REQUIRED`, `DENY_LOA`, `DENY_RISK`, `DENY_TOKEN_INVALID` |
 | 기기·네트워크·시간 | `DENY_DEVICE`, `DEVICE_NOT_MANAGED`, `DENY_NETWORK`, `DENY_TIME` |
 | 집행 | `DENY_OBLIGATION_UNSUPPORTED`, `DENY_PDP_UNAVAILABLE`, `DENY_BLOCKED` |

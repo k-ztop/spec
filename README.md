@@ -29,6 +29,12 @@ the management API, and the common event and audit schemas (draft v0.9).
 
 참조 구현은 [k-ztop/platform](https://github.com/k-ztop/platform)에 있습니다.
 
+## 참여하기
+
+- 오류·제안: [Issues](https://github.com/k-ztop/spec/issues)
+- 명세 수정: [CONTRIBUTING.md](CONTRIBUTING.md)
+- 변경 내용: [CHANGELOG.md](CHANGELOG.md)
+
 ## 버전
 
 `VERSION` 파일의 판을 따릅니다. 1차년도 공개판은 초안(0.9) 단계로, 실증 단계에서 1.0으로 확정합니다.

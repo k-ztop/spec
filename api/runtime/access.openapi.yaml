@@ -51,6 +51,17 @@ paths:
       summary: Decide one access request (AuthZEN section 6).
       parameters:
         - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+        - name: X-Ztop-On-Behalf-Of-Cert
+          in: header
+          required: false
+          description: >-
+            A platform component listed in the PDP's on-behalf-of callers (mTLS) relays the client certificate
+            (base64 DER or PEM) of the PEP it authenticated. The PDP verifies it (tenant PEP CA, client
+            auth, validity, revocation, PEP identity, enrolment pin) and decides, records and binds decision
+            tokens (cnf) as that PEP. Sent by any other caller, or with an invalid certificate: 403.
+          schema:
+            type: string
+            maxLength: 16384
       requestBody:
         required: true
         content:
@@ -63,6 +74,16 @@ paths:
           headers:
             X-Request-ID:
               $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+            Ztop-Central-Link:
+              description: >-
+                Present with the value down while this PDP is cut off from the centre (no successful
+                bundle poll within its limit, default 60 s), on every answer whatever the decision.
+                A PEP that sees it drops the permits in its decision cache that are not known to be
+                for N2SF grade O resources: the PDP denies C and S now (DENY_GRADE_DISCONNECTED).
+                Absent while the PDP is connected.
+              schema:
+                type: string
+                enum: [down]
           content:
             application/json:
               schema:
@@ -82,6 +103,17 @@ paths:
       summary: Decide several access requests in one call (AuthZEN section 7).
       parameters:
         - $ref: '../common/common.openapi.yaml#/components/parameters/XRequestId'
+        - name: X-Ztop-On-Behalf-Of-Cert
+          in: header
+          required: false
+          description: >-
+            A platform component listed in the PDP's on-behalf-of callers (mTLS) relays the client certificate
+            (base64 DER or PEM) of the PEP it authenticated. The PDP verifies it (tenant PEP CA, client
+            auth, validity, revocation, PEP identity, enrolment pin) and decides, records and binds decision
+            tokens (cnf) as that PEP. Sent by any other caller, or with an invalid certificate: 403.
+          schema:
+            type: string
+            maxLength: 16384
       requestBody:
         required: true
         content:
@@ -94,6 +126,16 @@ paths:
           headers:
             X-Request-ID:
               $ref: '../common/common.openapi.yaml#/components/headers/XRequestId'
+            Ztop-Central-Link:
+              description: >-
+                Present with the value down while this PDP is cut off from the centre (no successful
+                bundle poll within its limit, default 60 s), on every answer whatever the decision.
+                A PEP that sees it drops the permits in its decision cache that are not known to be
+                for N2SF grade O resources: the PDP denies C and S now (DENY_GRADE_DISCONNECTED).
+                Absent while the PDP is connected.
+              schema:
+                type: string
+                enum: [down]
           content:
             application/json:
               schema:
